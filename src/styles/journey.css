@@ -1,0 +1,1106 @@
+/* ============================================================
+   TOV Journey — Scrollytelling Page Styles
+
+   BEM naming, design tokens from reader.css.
+   No Tailwind — pure CSS.
+   ============================================================ */
+
+
+/* ============================================================
+   1. PAGE ROOT
+   ============================================================ */
+
+.journey-page {
+  background: var(--tov-paper);
+  color: var(--tov-ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+.journey-page__phases {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+}
+
+
+/* ============================================================
+   2. HERO
+   ============================================================ */
+
+.journey-hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8);
+  gap: var(--space-4);
+  position: relative;
+}
+
+.journey-hero__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tov-ink-secondary);
+  margin: 0;
+}
+
+.journey-hero__headline {
+  font-family: var(--font-body);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  max-width: 640px;
+  color: var(--tov-ink);
+  margin: 0;
+}
+
+.journey-hero__subtitle {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--tov-ink-secondary);
+  max-width: 520px;
+  margin: 0;
+}
+
+.journey-hero__scroll-cue {
+  position: absolute;
+  bottom: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.journey-hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--tov-ink-faint);
+  animation: journey-scroll-pulse 2s ease-in-out infinite;
+}
+
+.journey-hero__scroll-label {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tov-ink-faint);
+}
+
+@keyframes journey-scroll-pulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 0.8; transform: scaleY(1.2); }
+}
+
+
+/* ============================================================
+   3. NAVIGATION
+   ============================================================ */
+
+.journey-nav {
+  position: fixed;
+  left: var(--space-8);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 80;
+}
+
+.journey-nav__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  position: relative;
+}
+
+.journey-nav__line {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  width: 1px;
+  background: var(--tov-border-strong);
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.journey-nav__dot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.journey-nav__dot-inner {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--tov-border-strong);
+  transition: background var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.journey-nav__dot--active .journey-nav__dot-inner {
+  background: var(--tov-gold);
+  transform: scale(1.3);
+  box-shadow: 0 0 0 3px var(--tov-gold-light);
+}
+
+.journey-nav__dot--past .journey-nav__dot-inner {
+  background: var(--tov-gold);
+}
+
+.journey-nav__label {
+  font-family: var(--font-ui);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--tov-ink-faint);
+  white-space: nowrap;
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+.journey-nav__dot--active .journey-nav__label {
+  color: var(--tov-gold);
+}
+
+.journey-nav__dot--past .journey-nav__label {
+  color: var(--tov-ink-secondary);
+}
+
+
+/* ============================================================
+   4. PHASE SECTIONS
+   ============================================================ */
+
+.journey-phase {
+  padding: var(--space-20) 0;
+  border-top: 1px solid var(--tov-border);
+}
+
+.journey-phase:first-child {
+  border-top: none;
+}
+
+.journey-phase__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.journey-phase__badge {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--tov-gold);
+  background: var(--tov-gold-light);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+}
+
+.journey-phase__weeks {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--tov-ink-faint);
+}
+
+.journey-phase__title {
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--tov-ink);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.journey-phase__subtitle {
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  color: var(--tov-ink-secondary);
+  margin: 0 0 var(--space-8) 0;
+}
+
+
+/* ——— Team row ——— */
+
+.journey-phase__team {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+
+/* ——— Description ——— */
+
+.journey-phase__description {
+  margin-bottom: var(--space-8);
+}
+
+.journey-phase__description p {
+  font-family: var(--font-body);
+  font-size: var(--tov-body-size);
+  line-height: 1.78;
+  color: var(--tov-ink);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.journey-phase__description p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ——— Demo wrap ——— */
+
+.journey-phase__demo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-8);
+}
+
+
+/* ——— Quotes ——— */
+
+.journey-phase__quotes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+
+/* ——— Key decisions ——— */
+
+.journey-phase__decisions {
+  border-top: 1px solid var(--tov-border);
+  padding-top: var(--space-6);
+}
+
+.journey-phase__decisions-title {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tov-ink-secondary);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.journey-phase__decisions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.journey-phase__decisions-list li {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--tov-ink-secondary);
+  padding-left: var(--space-4);
+  position: relative;
+}
+
+.journey-phase__decisions-list li::before {
+  content: '\2022';
+  position: absolute;
+  left: 0;
+  color: var(--tov-gold);
+  font-weight: 700;
+}
+
+
+/* ============================================================
+   5. TEAM CARDS
+   ============================================================ */
+
+.team-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.team-card__avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.team-card__initials {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.team-card__check {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--tov-gold);
+  border: 2px solid var(--tov-paper);
+}
+
+.team-card__check::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3.5px;
+  width: 4px;
+  height: 6px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.team-card__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.team-card__name {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--tov-ink);
+  line-height: 1.3;
+}
+
+.team-card__role {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-faint);
+  line-height: 1.3;
+}
+
+/* Compact variant */
+.team-card--compact {
+  align-items: center;
+  background: var(--tov-surface);
+  border: 1px solid var(--tov-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+}
+
+.team-card--compact .team-card__avatar {
+  width: 28px;
+  height: 28px;
+}
+
+.team-card--compact .team-card__initials {
+  font-size: 0.5625rem;
+}
+
+/* Quote variant */
+.team-card--quote {
+  background: var(--tov-surface);
+  border: 1px solid var(--tov-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.team-card--quote .team-card__avatar {
+  width: 40px;
+  height: 40px;
+  margin-top: var(--space-1);
+}
+
+.team-card__quote {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--tov-ink);
+  margin: var(--space-3) 0 0 0;
+  padding: 0;
+  border: none;
+}
+
+
+/* ============================================================
+   6. VERSION DEMO
+   ============================================================ */
+
+.version-demo {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--tov-border);
+  max-width: 520px;
+  width: 100%;
+  overflow: hidden;
+  padding: var(--space-8) var(--space-6);
+  background: var(--tov-paper);
+  position: relative;
+}
+
+.version-demo__ornament {
+  text-align: center;
+  font-size: 0.5rem;
+  letter-spacing: 0.5em;
+  color: var(--tov-ink-faint);
+  margin-bottom: var(--space-6);
+  display: none;
+}
+
+.version-demo__verse {
+  margin-bottom: var(--space-3);
+}
+
+.version-demo__verse:last-of-type {
+  margin-bottom: 0;
+}
+
+.version-demo__num {
+  font-family: var(--font-ui);
+  font-size: 0.5625rem;
+  color: var(--tov-ink-faint);
+  vertical-align: super;
+  margin-right: var(--space-1);
+}
+
+.version-demo__text {
+  font-family: var(--font-body);
+  font-size: var(--tov-body-size);
+  line-height: 1.78;
+  color: var(--tov-ink);
+}
+
+/* Annotated word spans */
+.version-demo__annotated {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--tov-gold);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.version-demo__annotated[data-confidence="high"] {
+  text-decoration-color: var(--confidence-high);
+}
+
+.version-demo__annotated[data-confidence="mid"] {
+  text-decoration-color: var(--confidence-mid);
+}
+
+.version-demo__annotated[data-confidence="low"] {
+  text-decoration-color: var(--confidence-low);
+}
+
+/* Lectio overlay — hidden by default */
+.version-demo__lectio-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 36, 32, 0.85);
+  border-radius: var(--radius-lg);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.version-demo__lectio-label {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Annotation callout — hidden by default */
+.version-demo__callout {
+  display: none;
+  position: absolute;
+  bottom: var(--space-4);
+  right: var(--space-4);
+  background: var(--tov-surface);
+  border: 1px solid var(--tov-gold-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  box-shadow: var(--shadow-sm);
+  flex-direction: column;
+  gap: 2px;
+}
+
+.version-demo__callout-greek {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--tov-gold);
+}
+
+.version-demo__callout-eng {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-secondary);
+}
+
+
+/* ——— Version variants ——— */
+
+/* V0.1: Blank Canvas — plain, unstyled, intentionally ugly */
+.version-demo[data-demo-version="blank-canvas"] {
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-4);
+}
+
+.version-demo[data-demo-version="blank-canvas"] .version-demo__ornament {
+  display: none;
+}
+
+.version-demo[data-demo-version="blank-canvas"] .version-demo__num {
+  display: none;
+}
+
+.version-demo[data-demo-version="blank-canvas"] .version-demo__text {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.version-demo[data-demo-version="blank-canvas"] .version-demo__verse {
+  margin-bottom: var(--space-1);
+}
+
+
+/* V0.2: Typography — warm, considered, the foundation */
+.version-demo[data-demo-version="typography"] {
+  background: var(--tov-paper);
+}
+
+.version-demo[data-demo-version="typography"] .version-demo__ornament {
+  display: block;
+  color: var(--tov-gold);
+}
+
+.version-demo[data-demo-version="typography"] .version-demo__num {
+  color: var(--tov-accent);
+  opacity: 0.4;
+}
+
+.version-demo[data-demo-version="typography"] .version-demo__text {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.78;
+}
+
+
+/* V0.3: Scholarly — annotations visible */
+.version-demo[data-demo-version="scholarly"] {
+  background: var(--tov-paper);
+}
+
+.version-demo[data-demo-version="scholarly"] .version-demo__ornament {
+  display: block;
+  color: var(--tov-gold);
+}
+
+.version-demo[data-demo-version="scholarly"] .version-demo__num {
+  color: var(--tov-accent);
+  opacity: 0.4;
+}
+
+.version-demo[data-demo-version="scholarly"] .version-demo__callout {
+  display: flex;
+}
+
+
+/* V0.4: Motion — fade-up entrance */
+.version-demo[data-demo-version="motion"] {
+  background: var(--tov-paper);
+}
+
+.version-demo[data-demo-version="motion"] .version-demo__ornament {
+  display: block;
+  color: var(--tov-gold);
+}
+
+.version-demo[data-demo-version="motion"] .version-demo__num {
+  color: var(--tov-accent);
+  opacity: 0.4;
+}
+
+.version-demo[data-demo-version="motion"] .version-demo__verse {
+  animation: version-demo-fade-up 0.6s ease-out both;
+}
+
+.version-demo[data-demo-version="motion"] .version-demo__verse:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.version-demo[data-demo-version="motion"] .version-demo__verse:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.version-demo[data-demo-version="motion"] .version-demo__verse:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.version-demo[data-demo-version="motion"] .version-demo__verse:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+.version-demo[data-demo-version="motion"] .version-demo__verse:nth-child(6) {
+  animation-delay: 0.40s;
+}
+
+@keyframes version-demo-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* V0.5: Contemplative — dark, focused, stillness */
+.version-demo[data-demo-version="contemplative"] {
+  background: #1a1714;
+}
+
+.version-demo[data-demo-version="contemplative"] .version-demo__ornament {
+  display: none;
+}
+
+.version-demo[data-demo-version="contemplative"] .version-demo__verse {
+  opacity: 0.08;
+  transition: opacity 0.6s var(--ease-in-out);
+}
+
+.version-demo[data-demo-version="contemplative"] .version-demo__verse:first-of-type {
+  opacity: 1;
+}
+
+.version-demo[data-demo-version="contemplative"] .version-demo__num {
+  color: var(--tov-gold);
+  opacity: 0.4;
+}
+
+.version-demo[data-demo-version="contemplative"] .version-demo__text {
+  color: rgba(246, 239, 238, 0.9);
+}
+
+.version-demo[data-demo-version="contemplative"] .version-demo__lectio-overlay {
+  display: flex;
+}
+
+
+
+/* V0.6: Intelligence — X-ray mode, Greek above English */
+.version-demo[data-demo-version="intelligence"] {
+  background: var(--tov-surface-study);
+}
+
+.version-demo[data-demo-version="intelligence"] .version-demo__ornament {
+  display: block;
+  color: var(--tov-gold);
+}
+
+.version-demo[data-demo-version="intelligence"] .version-demo__num {
+  color: var(--tov-accent);
+  opacity: 0.4;
+}
+
+.version-demo[data-demo-version="intelligence"] .version-demo__annotated {
+  text-decoration: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: baseline;
+  border: 1px solid var(--tov-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 2px 4px;
+  margin: 0 1px;
+  gap: 0;
+  background: var(--tov-surface);
+}
+
+.version-demo[data-demo-version="intelligence"] .version-demo__annotated::before {
+  content: attr(data-source);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--tov-gold);
+  line-height: 1.2;
+}
+
+.version-demo[data-demo-version="intelligence"] .version-demo__annotated[data-confidence="high"] {
+  border-color: var(--confidence-high);
+}
+
+.version-demo[data-demo-version="intelligence"] .version-demo__annotated[data-confidence="mid"] {
+  border-color: var(--confidence-mid);
+}
+
+.version-demo[data-demo-version="intelligence"] .version-demo__annotated[data-confidence="low"] {
+  border-color: var(--confidence-low);
+}
+
+.version-demo[data-demo-version="intelligence"] .version-demo__callout {
+  display: flex;
+}
+
+
+/* V0.7: Accessible — high contrast, focus rings, WCAG badge */
+.version-demo[data-demo-version="accessible"] {
+  background: #ffffff;
+  border: 2px solid var(--tov-ink);
+}
+
+.version-demo[data-demo-version="accessible"] .version-demo__ornament {
+  display: block;
+  color: var(--tov-ink);
+}
+
+.version-demo[data-demo-version="accessible"] .version-demo__num {
+  color: var(--tov-ink);
+  opacity: 0.7;
+  font-size: 0.6875rem;
+}
+
+.version-demo[data-demo-version="accessible"] .version-demo__text {
+  color: #000;
+  font-size: 1.125rem;
+}
+
+.version-demo[data-demo-version="accessible"] .version-demo__verse {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.version-demo[data-demo-version="accessible"] .version-demo__verse:focus-within {
+  outline-color: var(--tov-gold);
+}
+
+.version-demo[data-demo-version="accessible"]::after {
+  content: 'WCAG AA';
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  font-family: var(--font-ui);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--confidence-high);
+  background: var(--confidence-high-bg);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--confidence-high);
+}
+
+
+/* V0.8: Marketing — mini landing page */
+.version-demo[data-demo-version="marketing"] {
+  background: var(--tov-paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 240px;
+  padding: var(--space-8);
+}
+
+.version-demo[data-demo-version="marketing"] .version-demo__ornament {
+  display: none;
+}
+
+.version-demo[data-demo-version="marketing"] .version-demo__verse {
+  display: none;
+}
+
+.version-demo[data-demo-version="marketing"] .version-demo__lectio-overlay {
+  display: none;
+}
+
+.version-demo[data-demo-version="marketing"] .version-demo__callout {
+  display: none;
+}
+
+.version-demo[data-demo-version="marketing"]::before {
+  content: 'THE OPEN VERSION';
+  font-family: var(--font-ui);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--tov-ink-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.version-demo[data-demo-version="marketing"]::after {
+  content: 'Every word accountable.\A Every decision transparent.';
+  white-space: pre-line;
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--tov-ink);
+  margin-bottom: var(--space-6);
+}
+
+/* The CTA is simulated via a pseudo on the callout position */
+.version-demo[data-demo-version="marketing"] .version-demo__lectio-overlay {
+  display: none;
+}
+
+
+/* V1.0: Ship — gold border, CTA button */
+.version-demo[data-demo-version="ship"] {
+  background: var(--tov-paper);
+  border: 2px solid var(--tov-gold);
+  text-align: center;
+}
+
+.version-demo[data-demo-version="ship"] .version-demo__ornament {
+  display: block;
+  color: var(--tov-gold);
+}
+
+.version-demo[data-demo-version="ship"] .version-demo__num {
+  color: var(--tov-accent);
+  opacity: 0.4;
+}
+
+.version-demo[data-demo-version="ship"]::after {
+  content: 'Read John 1 \2192';
+  display: block;
+  margin-top: var(--space-6);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--tov-gold);
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-full);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* ============================================================
+   7. EPILOGUE
+   ============================================================ */
+
+.journey-epilogue {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: var(--space-20) var(--space-8) var(--space-30);
+  border-top: 1px solid var(--tov-border);
+}
+
+.journey-epilogue__moment {
+  text-align: center;
+  padding: var(--space-16) 0;
+}
+
+.journey-epilogue__title {
+  font-family: var(--font-body);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--tov-gold);
+  margin: 0;
+  line-height: 1;
+}
+
+.journey-epilogue__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+}
+
+.journey-epilogue__cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.journey-epilogue__cta {
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--tov-gold);
+  padding: var(--space-3) var(--space-8);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.journey-epilogue__cta:hover {
+  background: var(--tov-accent);
+  transform: translateY(-1px);
+}
+
+.journey-epilogue__cta-secondary {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--tov-ink-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--tov-border-strong);
+  padding-bottom: 2px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.journey-epilogue__cta-secondary:hover {
+  color: var(--tov-ink);
+}
+
+
+/* ============================================================
+   8. RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* Desktop: show nav, two-column epilogue grid */
+@media (min-width: 901px) {
+  .journey-epilogue__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Tablet / narrow desktop: hide nav */
+@media (max-width: 900px) {
+  .journey-nav {
+    position: sticky;
+    top: 0;
+    left: 0;
+    transform: none;
+    z-index: 80;
+    background: var(--tov-paper);
+    border-bottom: 1px solid var(--tov-border);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .journey-nav__track {
+    flex-direction: row;
+    gap: var(--space-3);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .journey-nav__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .journey-nav__line {
+    top: 50%;
+    left: 6px;
+    right: 6px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  .journey-nav__label {
+    display: none;
+  }
+
+  .journey-page__phases {
+    padding: 0 var(--space-4);
+  }
+
+  .journey-phase {
+    padding: var(--space-12) 0;
+  }
+
+  .journey-epilogue {
+    padding: var(--space-12) var(--space-4) var(--space-20);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .journey-hero {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .journey-hero__headline {
+    font-size: 1.75rem;
+  }
+
+  .journey-phase__title {
+    font-size: 1.375rem;
+  }
+
+  .journey-phase__team {
+    gap: var(--space-2);
+  }
+
+  .team-card--quote {
+    padding: var(--space-4);
+  }
+
+  .version-demo {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .journey-epilogue__title {
+    font-size: 3rem;
+  }
+
+  .journey-epilogue__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ============================================================
+   9. REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-hero__scroll-line {
+    animation: none;
+  }
+
+  .version-demo[data-demo-version="motion"] .version-demo__verse {
+    animation: none;
+  }
+
+}

@@ -1,0 +1,4025 @@
+/* ============================================================
+   TOV Bible Reader — Component Styles
+
+   Design tokens live in reader.css (imported globally).
+   This file styles every TOV component across all three modes:
+   Read, Study, and Lectio.
+   ============================================================ */
+
+
+/* ============================================================
+   1. ROOT & LAYOUT
+   ============================================================ */
+
+.tov-root {
+  background: var(--tov-paper);
+  color: var(--tov-ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+/* Film grain — subtle noise texture for premium feel */
+.tov-root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: overlay;
+}
+
+/* Ambient gold glow — deep, immersive */
+.tov-root::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 15%, rgba(201, 169, 110, 0.06) 0%, transparent 60%),
+    radial-gradient(circle at 50% 100%, rgba(201, 169, 110, 0.02) 0%, transparent 35%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Reading progress — thin gold line */
+.tov-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--tov-gold), rgba(201, 169, 110, 0.2));
+  opacity: 0.7;
+  transition: width 0.15s linear;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.tov-main {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 80px 0 240px;
+  z-index: 1;
+}
+
+.tov-root[data-mode="study"] .tov-main {
+  padding-top: 96px;
+}
+
+/* Folio: center content */
+.tov-root[data-variant="folio"] .tov-main { padding-left: 24px; padding-right: 24px; }
+
+.tov-main::-webkit-scrollbar { display: none; }
+.tov-main { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (max-width: 900px) {
+  .tov-main { padding: 72px 24px 160px; }
+  .tov-root[data-mode="study"] .tov-main { padding-top: 88px; }
+}
+
+@media (max-width: 480px) {
+  .tov-main { padding: 64px 20px 140px; }
+}
+
+
+/* ============================================================
+   2. CHAPTER HERO
+   ============================================================ */
+
+.tov-hero {
+  position: relative;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+/* Hero entrance — pure CSS, no GSAP dependency */
+@keyframes tov-hero-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tov-hero-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.tov-hero__crest-img,
+.tov-hero__badge-img {
+  animation: tov-hero-fade 0.6s ease-out both;
+}
+
+/* Background illustration: don't animate opacity (CSS theme value must win) */
+.tov-hero__folio-bg-img {
+  animation: none;
+}
+
+.tov-hero__folio-kicker,
+.tov-hero__crest-kicker {
+  animation: tov-hero-fade 0.4s ease-out 0.1s both;
+}
+
+.tov-hero__folio-title,
+.tov-hero__crest-title {
+  animation: tov-hero-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.tov-hero__folio-rule {
+  animation: tov-hero-fade 0.4s ease-out 0.35s both;
+}
+
+.tov-hero__folio-chapter,
+.tov-hero__crest-chapter {
+  animation: tov-hero-fade 0.4s ease-out 0.4s both;
+}
+
+.tov-hero__crest-epigraph {
+  animation: tov-hero-fade-up 0.5s ease-out 0.5s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tov-hero__crest-img,
+  .tov-hero__badge-img,
+  .tov-hero__folio-kicker,
+  .tov-hero__crest-kicker,
+  .tov-hero__folio-title,
+  .tov-hero__crest-title,
+  .tov-hero__folio-rule,
+  .tov-hero__folio-chapter,
+  .tov-hero__crest-chapter,
+  .tov-hero__crest-epigraph {
+    animation: none;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   C. FOLIO — Two-Group Composition
+   Ghosted illustration background. Group 1: kicker + title.
+   Gap. Group 2: diamond rule + chapter.
+   ═══════════════════════════════════════════════════════════════ */
+
+.tov-hero--folio {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 80px 24px 48px;
+  min-height: 60vh;
+  justify-content: center;
+}
+
+/* Ghosted illustration — large background watermark */
+.tov-hero__folio-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tov-hero__folio-bg-img {
+  width: clamp(320px, 70vw, 520px);
+  height: auto;
+  opacity: 0.07;
+  user-select: none;
+}
+
+.tov-root[data-theme="vesper"] .tov-hero__folio-bg-img {
+  opacity: 0.05;
+  filter: invert(1);
+}
+
+.tov-root[data-theme="candlelight"] .tov-hero__folio-bg-img {
+  opacity: 0.1;
+  filter: invert(50%) sepia(40%) saturate(400%) hue-rotate(355deg) brightness(0.9);
+}
+
+.tov-root[data-theme="parchment"] .tov-hero__folio-bg-img {
+  opacity: 0.06;
+}
+
+/* Group 1: Kicker + Title — tight, dominant */
+.tov-hero__folio-group1 {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tov-hero__folio-kicker {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: var(--tov-hero-kicker-tracking, 0.08em);
+  color: var(--tov-ink-faint);
+  margin: 0 0 8px;
+}
+
+.tov-hero__folio-title {
+  font-family: var(--font-body);
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  color: var(--tov-ink);
+  margin: 0;
+}
+
+/* Group 2: Rule + Chapter — quiet, grounding */
+.tov-hero__folio-group2 {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(64px, 12vh, 120px);
+}
+
+.tov-hero__folio-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 140px;
+  margin-bottom: 16px;
+}
+
+.tov-hero__folio-rule::before,
+.tov-hero__folio-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.25), transparent);
+}
+
+.tov-hero__folio-rule-diamond {
+  font-size: 0.4375rem;
+  color: var(--tov-gold);
+  opacity: 0.4;
+  line-height: 1;
+}
+
+.tov-hero__folio-chapter {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tov-ink-faint);
+  margin: 0;
+}
+
+
+/* ═══ Candlelight: Badge Hero ═══ */
+
+.tov-hero--badge .tov-hero__badge-img {
+  width: clamp(140px, 25vw, 180px);
+  height: auto;
+  margin-bottom: 32px;
+  opacity: 1;
+}
+
+.tov-hero--badge .tov-hero__badge-img img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  /* Black on transparent → warm tan-gold */
+  filter: invert(50%) sepia(40%) saturate(400%) hue-rotate(355deg) brightness(0.9);
+}
+
+.tov-hero__folio-chapter--badge {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tov-ink-faint);
+  margin: clamp(40px, 8vh, 80px) 0 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══ Parchment: Editorial Hero ═══ */
+
+/* ═══ Parchment: Crest — illustration + kicker + title as one unified mark ═══ */
+
+.tov-hero--crest {
+  padding: 80px 24px 48px;
+  min-height: 60vh;
+  justify-content: center;
+}
+
+.tov-hero__crest-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.tov-hero__crest-img {
+  width: clamp(64px, 12vw, 88px);
+  height: auto;
+  margin-bottom: clamp(16px, 3vh, 28px);
+  /* Transparent PNG → cobalt blue via filter */
+  filter: invert(15%) sepia(90%) saturate(4000%) hue-rotate(220deg) brightness(0.55);
+}
+
+.tov-hero__crest-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tov-ink-faint);
+  margin: 0 0 clamp(6px, 1vh, 12px);
+}
+
+.tov-hero__crest-title {
+  font-family: var(--font-body);
+  font-size: clamp(4rem, 10vw, 6.5rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  color: var(--tov-ink);
+  margin: 0;
+}
+
+.tov-hero__crest-chapter {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tov-accent);
+  margin: clamp(36px, 6vh, 64px) 0 0;
+  position: relative;
+  z-index: 1;
+}
+
+.tov-hero__crest-epigraph {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--tov-ink);
+  opacity: 0.55;
+  max-width: 480px;
+  margin: clamp(20px, 4vh, 36px) auto 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.tov-hero__crest-epigraph-num {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 0.65em;
+  font-weight: 600;
+  color: var(--tov-accent);
+  vertical-align: super;
+  margin-right: 3px;
+  opacity: 0.8;
+}
+
+/* ═══ Hero Responsive ═══ */
+
+@media (max-width: 480px) {
+  .tov-hero--folio {
+    padding: 64px 20px 36px;
+    min-height: 50vh;
+  }
+  .tov-hero__folio-bg-img {
+    width: clamp(240px, 80vw, 360px);
+  }
+  .tov-hero--badge .tov-hero__badge-img {
+    width: 100px;
+    height: auto;
+  }
+  .tov-hero--crest {
+    padding: 64px 20px 36px;
+    min-height: 50vh;
+  }
+  .tov-hero__crest-img {
+    width: 52px;
+    margin-bottom: 12px;
+  }
+}
+
+
+/* ============================================================
+   3. VERSE STYLES
+   ============================================================ */
+
+.tov-verse {
+  position: relative;
+  margin-bottom: var(--tov-verse-spacing, 20px);
+  line-height: var(--tov-body-line-height, 1.9);
+  letter-spacing: var(--tov-body-letter-spacing, 0em);
+  padding: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+/* Inline verse number — superscript before text */
+.tov-verse__number {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: var(--tov-gold);
+  opacity: var(--tov-verse-number-opacity, 0.4);
+  vertical-align: super;
+  margin-right: 5px;
+  user-select: none;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tov-verse__text {
+  display: inline;
+}
+
+/* Lectio: dim non-focused verses */
+.tov-verse--dimmed {
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Lectio: focused verse grows */
+.tov-verse--lectio-focus {
+  font-size: 1.75rem;
+  line-height: 2.2;
+  opacity: 1;
+  transition: font-size var(--duration-slow) var(--ease-out),
+              line-height var(--duration-slow) var(--ease-out),
+              opacity var(--duration-slow) var(--ease-out);
+}
+
+/* Study mode: glass verse cards */
+.tov-root[data-mode="study"] .tov-verse {
+  padding: 16px 20px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--tov-ink-ghost);
+  border: 1px solid var(--tov-border);
+  transition: all 0.25s ease;
+}
+
+.tov-root[data-mode="study"] .tov-verse:hover {
+  background: var(--tov-mist);
+  border-color: var(--tov-accent-subtle);
+  box-shadow: 0 0 24px var(--tov-gold-subtle);
+}
+
+.tov-root[data-mode="study"] .tov-verse__number {
+  opacity: 0.6;
+}
+
+/* Study mode: tappable unannotated verses */
+.tov-verse--tappable {
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.tov-verse--tappable:hover {
+  background: var(--tov-accent-subtle);
+}
+
+.tov-verse--tappable:focus-visible {
+  outline: 2px solid var(--tov-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 480px) {
+  .tov-verse__number {
+    font-size: 0.52rem;
+  }
+}
+
+/* Long-press hold indicator */
+.tov-verse--holding {
+  position: relative;
+}
+
+.tov-verse--holding::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--tov-gold), rgba(201, 169, 110, 0.2));
+  border-radius: var(--radius-full);
+  transform-origin: left;
+  transform: scaleX(var(--hold-progress, 0));
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   3. WORD STYLES
+   ============================================================ */
+
+.tov-word {
+  display: inline;
+  position: relative;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--duration-fast) ease;
+}
+
+/* Read mode hover: gold glow */
+.tov-root[data-mode="read"] .tov-word:hover {
+  background: rgba(201, 169, 110, 0.08);
+  text-shadow: 0 0 12px rgba(201, 169, 110, 0.15);
+}
+
+/* Read mode word style */
+.tov-word--read:hover {
+  background: rgba(201, 169, 110, 0.06);
+  text-shadow: 0 0 8px rgba(201, 169, 110, 0.12);
+}
+
+/* Active word (panel open for this word) */
+.tov-word--active {
+  background: var(--tov-accent-light) !important;
+  border-bottom: 2px solid var(--tov-accent) !important;
+  border-bottom-style: solid !important;
+}
+
+/* X-ray interlinear mode */
+.tov-word--xray {
+  display: inline-grid;
+  grid-template-rows: auto auto auto;
+  text-align: center;
+  gap: 2px;
+  padding: 4px 6px;
+  margin: 0 2px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  vertical-align: top;
+  line-height: 1.3;
+  transition: background var(--duration-fast) ease,
+              border-color var(--duration-fast) ease;
+}
+
+/* Study mode confidence tinting */
+.tov-word--study {
+  border-radius: var(--radius-sm);
+  padding: 1px 2px;
+  margin: 0 -2px;
+}
+
+.tov-word--study-high {
+  background: var(--confidence-high-bg);
+  border-bottom: 1.5px dotted var(--confidence-high);
+}
+
+.tov-word--study-mid {
+  background: var(--confidence-mid-bg);
+  border-bottom: 1.5px dotted var(--confidence-mid);
+}
+
+.tov-word--study-low {
+  background: var(--confidence-low-bg);
+  border-bottom: 1.5px dotted var(--confidence-low);
+}
+
+/* Read mode base styling */
+.tov-word--read {
+  border-radius: var(--radius-sm);
+  padding: 1px 2px;
+  margin: 0 -2px;
+  transition: background var(--duration-fast) ease;
+}
+
+/* Lectio mode: no pointer */
+.tov-word--lectio {
+  cursor: default;
+}
+
+/* X-ray confidence border tinting */
+.tov-word--xray-high {
+  background: var(--confidence-high-bg);
+  border: 1px solid var(--confidence-high);
+}
+
+.tov-word--xray-mid {
+  background: var(--confidence-mid-bg);
+  border: 1px solid var(--confidence-mid);
+}
+
+.tov-word--xray-low {
+  background: var(--confidence-low-bg);
+  border: 1px solid var(--confidence-low);
+}
+
+/* X-ray inner elements */
+.tov-word__xray-source {
+  font-size: 0.7em;
+  color: var(--tov-ink-secondary);
+  font-family: var(--font-body);
+}
+
+.tov-word__xray-source--rtl {
+  direction: rtl;
+}
+
+.tov-word__xray-english {
+  font-family: var(--font-body);
+}
+
+.tov-word__xray-parsing {
+  font-size: 0.55em;
+  font-family: var(--font-mono);
+  color: var(--tov-ink-faint);
+  letter-spacing: 0.03em;
+}
+
+/* Plain (unannotated) words in x-ray mode */
+.tov-plain-xray {
+  display: inline-grid;
+  grid-template-rows: auto auto;
+  text-align: center;
+  padding: 4px 5px;
+  margin: 0 1px;
+  border-radius: var(--radius-sm);
+  vertical-align: top;
+  line-height: 1.3;
+  background: var(--tov-ink-ghost);
+  border: 1px solid var(--tov-border);
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.tov-plain-xray--implied {
+  opacity: 0.6;
+  border-style: dashed;
+}
+
+.tov-plain-xray--implied:hover,
+.tov-plain-xray--active {
+  opacity: 1;
+  border-color: var(--tov-ink-faint);
+}
+
+.tov-plain-xray__source {
+  font-family: var(--font-body);
+  font-size: 0.7em;
+  color: var(--tov-ink-faint);
+  line-height: 1.2;
+}
+
+.tov-plain-xray__english {
+  font-family: var(--font-body);
+  font-size: 0.9em;
+  color: var(--tov-ink-secondary);
+}
+
+.tov-plain-xray__tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: normal;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 12px;
+  background: var(--tov-surface);
+  border: 1px solid var(--tov-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-secondary);
+  line-height: 1.5;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Tooltip inner elements */
+.tov-word__tooltip-source {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.tov-word__tooltip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tov-word__tooltip-dot--high { background: var(--confidence-high); }
+.tov-word__tooltip-dot--mid { background: var(--confidence-mid); }
+.tov-word__tooltip-dot--low { background: var(--confidence-low); }
+
+.tov-word__tooltip-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Focus ring for keyboard navigation */
+.tov-word:focus-visible {
+  outline: 2px solid var(--tov-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+
+/* Lexicon word: visible in study mode with subtle dotted underline */
+.tov-lexicon-word {
+  display: inline;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  padding: 1px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-fast) ease, background var(--duration-fast) ease;
+}
+
+/* Study mode: show dotted underline so ALL words look interactive */
+.tov-root[data-mode="study"] .tov-lexicon-word {
+  border-bottom: 1px dotted var(--tov-ink-faint);
+}
+
+.tov-root[data-mode="study"] .tov-lexicon-word:hover {
+  border-bottom-color: var(--tov-ink-secondary);
+  background: var(--tov-ink-ghost);
+}
+
+.tov-lexicon-word--active {
+  background: var(--tov-gold-light) !important;
+  border-bottom: 1.5px solid var(--tov-gold) !important;
+}
+
+.tov-lexicon-word:focus-visible {
+  outline: 2px solid var(--tov-accent);
+  outline-offset: 2px;
+}
+
+/* X-ray mode for lexicon words */
+.tov-lexicon-word--xray {
+  display: inline-grid;
+  grid-template-rows: auto auto;
+  text-align: center;
+  gap: 2px;
+  padding: 4px 6px;
+  margin: 0 2px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  vertical-align: top;
+  line-height: 1.3;
+  background: var(--tov-ink-ghost);
+  border: 1px solid var(--tov-border);
+}
+
+.tov-lexicon-word__xray-source {
+  font-size: 0.7em;
+  color: var(--tov-ink-secondary);
+  font-family: var(--font-body);
+}
+
+.tov-lexicon-word__xray-english {
+  font-family: var(--font-body);
+}
+
+/* Lexicon overview note */
+.tov-lexicon-overview__note {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--tov-ink-faint);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--tov-border);
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   4. SECTION BREAK
+   ============================================================ */
+
+.tov-section-break {
+  text-align: center;
+  padding: 48px 0 24px;
+  position: relative;
+}
+
+.tov-section-break--first {
+  padding-top: 0;
+}
+
+/* Thin gold gradient line above section */
+.tov-section-break::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tov-gold), transparent);
+  margin: 0 auto 16px;
+  opacity: var(--tov-section-break-opacity, 0.4);
+}
+
+.tov-section-break--first::before {
+  display: none;
+}
+
+.tov-section-break__label {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--tov-ink);
+  opacity: 0.5;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.tov-section-break__note {
+  display: none;
+}
+
+
+/* ============================================================
+   5. MODE SELECTOR
+   ============================================================ */
+
+/* ── Mode labels: bottom-left, plain text, auto-hide ── */
+
+.tov-mode-labels {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.tov-mode-labels--faded {
+  opacity: 0.15;
+}
+
+.tov-mode-labels:hover {
+  opacity: 1;
+}
+
+.tov-mode-labels__btn {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  color: var(--tov-ink-faint);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  outline: none;
+}
+
+.tov-mode-labels__btn:hover {
+  color: var(--tov-ink-secondary);
+}
+
+.tov-mode-labels__btn--active {
+  color: var(--tov-ink);
+  font-weight: 600;
+}
+
+.tov-mode-labels__btn:focus-visible {
+  outline: 2px solid var(--tov-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+
+/* ── Theme toggle: bottom-right, standalone, auto-hide ── */
+
+.tov-theme-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--tov-ink-faint);
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: capitalize;
+  cursor: pointer;
+  padding: 4px 0;
+  opacity: 1;
+  transition: opacity 0.6s ease, color 0.2s ease;
+  user-select: none;
+}
+
+.tov-theme-toggle--faded {
+  opacity: 0.15;
+}
+
+.tov-theme-toggle:hover {
+  opacity: 1;
+  color: var(--tov-ink-secondary);
+}
+
+.tov-theme-toggle__label {
+  display: inline-block;
+}
+
+.tov-theme-toggle:focus-visible {
+  outline: 2px solid var(--tov-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+
+/* ============================================================
+   6. STUDY DASHBOARD
+   ============================================================ */
+
+.tov-dashboard {
+  position: sticky;
+  top: 0;
+  height: 48px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: var(--tov-surface);
+  border-bottom: 1px solid var(--tov-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-ui);
+}
+
+.tov-dashboard__version {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--tov-ink-secondary);
+  background: var(--tov-ink-ghost);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.02em;
+}
+
+.tov-dashboard__stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--tov-ink-secondary);
+}
+
+.tov-dashboard__stat-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.tov-dashboard__stat-dot--high {
+  background: var(--confidence-high);
+}
+
+.tov-dashboard__stat-dot--mid {
+  background: var(--confidence-mid);
+}
+
+.tov-dashboard__stat-dot--low {
+  background: var(--confidence-low);
+}
+
+.tov-dashboard__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.tov-dashboard__chapter-name {
+  font-weight: 600;
+  color: var(--tov-ink);
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+.tov-dashboard__center {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.tov-dashboard__word-count {
+  font-size: 0.625rem;
+  color: var(--tov-ink-faint);
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.tov-dashboard__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tov-dashboard__critiques {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--confidence-mid-bg);
+  color: var(--confidence-mid);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.tov-dashboard__xray {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--tov-border);
+  background: transparent;
+  color: var(--tov-ink-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+  white-space: nowrap;
+}
+
+.tov-dashboard__xray--active {
+  border-color: var(--tov-accent);
+  background: var(--tov-accent-light);
+  color: var(--tov-accent);
+  font-weight: 600;
+}
+
+.tov-dashboard__help-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--tov-border);
+  background: transparent;
+  color: var(--tov-ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration-fast) ease;
+}
+
+.tov-dashboard__help-btn--active {
+  background: var(--tov-ink-ghost);
+}
+
+/* Confidence dot clusters */
+.tov-dashboard__dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tov-dashboard__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+.tov-dashboard__dot--high { background: var(--confidence-high); }
+.tov-dashboard__dot--mid { background: var(--confidence-mid); }
+.tov-dashboard__dot--low { background: var(--confidence-low); }
+
+.tov-dashboard__dot-overflow {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  margin-left: 1px;
+}
+
+.tov-dashboard__dot-overflow--high { color: var(--confidence-high); }
+.tov-dashboard__dot-overflow--mid { color: var(--confidence-mid); }
+.tov-dashboard__dot-overflow--low { color: var(--confidence-low); }
+
+/* Shortcuts overlay */
+.tov-dashboard__shortcuts-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9998;
+}
+
+.tov-dashboard__shortcuts {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  background: var(--tov-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6);
+  width: 320px;
+  max-width: 90vw;
+}
+
+.tov-dashboard__shortcuts-title {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tov-ink);
+  margin-bottom: var(--space-4);
+}
+
+.tov-dashboard__shortcuts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.tov-dashboard__shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.tov-dashboard__shortcut-desc {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--tov-ink);
+}
+
+.tov-dashboard__shortcut-keys {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.tov-dashboard__kbd {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--tov-ink-ghost);
+  border: 1px solid var(--tov-border);
+  color: var(--tov-ink-secondary);
+  min-width: 20px;
+  text-align: center;
+}
+
+.tov-dashboard__shortcuts-close {
+  margin-top: var(--space-4);
+  width: 100%;
+  padding: 8px;
+  background: var(--tov-ink-ghost);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--tov-ink-secondary);
+  cursor: pointer;
+  transition: background var(--duration-fast) ease;
+}
+
+.tov-dashboard__shortcuts-close:hover {
+  background: var(--tov-ink-faint);
+}
+
+@media (max-width: 480px) {
+  .tov-dashboard {
+    padding: 0 16px;
+    height: 44px;
+  }
+
+  .tov-dashboard__center {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   6b. UNIFIED TOP BAR
+   ============================================================ */
+
+/* ── Base topbar (shared across all variants) ── */
+
+.tov-topbar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  font-size: 0.75rem;
+  width: auto;
+  max-width: 90vw;
+  transition: opacity 0.6s ease;
+}
+
+
+.tov-topbar__core {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 40px;
+  position: relative;
+}
+
+.tov-topbar__chapter {
+  font-weight: 600;
+  color: var(--tov-ink);
+  white-space: nowrap;
+}
+
+.tov-topbar__version {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--tov-ink-faint);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+}
+
+
+/* Topbar idle fade — read mode only */
+.tov-topbar--idle {
+  opacity: 0.15 !important;
+  pointer-events: none;
+}
+
+.tov-topbar--idle:hover {
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+
+/* ── FOLIO topbar: centered, ornamental ── */
+
+.tov-topbar--folio {
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  font-family: var(--font-body);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tov-topbar__folio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  position: relative;
+}
+
+.tov-topbar__folio-book {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--tov-ink);
+  letter-spacing: 0.04em;
+}
+
+.tov-topbar__folio-dot {
+  color: var(--tov-gold);
+  opacity: 0.5;
+  margin: 0 4px;
+  font-size: 0.75rem;
+}
+
+.tov-topbar__folio-ch {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 0.8125rem;
+  color: var(--tov-ink-secondary);
+  letter-spacing: 0.04em;
+}
+
+
+/* ── Layout toggle (read mode) ── */
+
+.tov-topbar__layout-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--tov-ink-faint);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tov-topbar__layout-toggle:hover {
+  color: var(--tov-ink);
+  background: var(--tov-ink-ghost);
+}
+
+.tov-topbar__layout-toggle--active {
+  color: var(--tov-gold);
+}
+
+.tov-topbar__layout-toggle--active:hover {
+  color: var(--tov-gold);
+}
+
+/* ── Study controls (shared, used by all variants in study mode) ── */
+
+.tov-topbar__study-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 6px 0;
+}
+
+/* Folio: study controls as a second row */
+.tov-topbar--folio .tov-topbar__study-controls {
+  padding: 0 0 10px;
+}
+
+.tov-topbar__spectrum {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.tov-topbar__spectrum-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--confidence-low-bg);
+  overflow: hidden;
+  display: flex;
+  min-width: 60px;
+}
+
+.tov-topbar__spectrum-fill {
+  height: 100%;
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.tov-topbar__spectrum-fill--high { background: var(--confidence-high); }
+.tov-topbar__spectrum-fill--mid { background: var(--confidence-mid); }
+
+.tov-topbar__spectrum-label {
+  font-size: 0.625rem;
+  color: var(--tov-ink-faint);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+}
+
+.tov-topbar__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.tov-topbar__critiques {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--confidence-mid-bg);
+  color: var(--confidence-mid);
+}
+
+.tov-topbar__xray {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--tov-border);
+  background: transparent;
+  color: var(--tov-ink-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.tov-topbar__xray--active {
+  border-color: var(--tov-accent);
+  background: var(--tov-accent-light);
+  color: var(--tov-accent);
+  font-weight: 600;
+}
+
+
+.tov-topbar__help-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--tov-border);
+  background: transparent;
+  color: var(--tov-ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tov-topbar__help-btn--active { background: var(--tov-ink-ghost); }
+
+/* Shortcuts overlay */
+.tov-topbar__shortcuts-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9998;
+}
+
+.tov-topbar__shortcuts {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  background: rgba(15, 15, 15, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: var(--space-6);
+  width: 320px;
+  max-width: 90vw;
+}
+
+.tov-topbar__shortcuts-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tov-ink);
+  margin-bottom: var(--space-4);
+}
+
+.tov-topbar__shortcuts-list { display: flex; flex-direction: column; gap: var(--space-3); }
+.tov-topbar__shortcut-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.tov-topbar__shortcut-desc { font-size: 0.8125rem; color: var(--tov-ink); }
+.tov-topbar__shortcut-keys { display: flex; gap: 3px; flex-shrink: 0; }
+.tov-topbar__kbd {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--tov-ink-ghost);
+  border: 1px solid var(--tov-border);
+  color: var(--tov-ink-secondary);
+  min-width: 20px;
+  text-align: center;
+}
+
+.tov-topbar__shortcuts-close {
+  margin-top: var(--space-4);
+  width: 100%;
+  padding: 8px;
+  background: var(--tov-ink-ghost);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  color: var(--tov-ink-secondary);
+  cursor: pointer;
+}
+
+/* ── Navigation trigger + dropdown (shared) ── */
+
+.tov-topbar__nav-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.tov-topbar__chevron {
+  color: var(--tov-ink-faint);
+  transition: transform 0.2s ease;
+}
+
+.tov-topbar__chevron--open {
+  transform: rotate(180deg);
+}
+
+.tov-topbar__nav-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--tov-surface);
+  border: 1px solid var(--tov-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 10px;
+  z-index: 200;
+}
+
+/* Scrollbar styling for nav dropdown */
+.tov-topbar__nav-dropdown::-webkit-scrollbar { width: 4px; }
+.tov-topbar__nav-dropdown::-webkit-scrollbar-track { background: transparent; }
+.tov-topbar__nav-dropdown::-webkit-scrollbar-thumb {
+  background: var(--tov-ink-faint);
+  border-radius: 4px;
+}
+
+.tov-topbar__nav-header {
+  font-family: var(--font-ui);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tov-ink-faint);
+  padding: 6px 8px 4px;
+}
+
+/* Section labels (OT / NT / DC) */
+.tov-topbar__nav-section-label {
+  font-family: var(--font-ui);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tov-ink-faint);
+  padding: 10px 8px 4px;
+  opacity: 0.6;
+}
+
+.tov-topbar__nav-section-label:first-child {
+  padding-top: 4px;
+}
+
+/* Canon controls (study mode only) */
+.tov-topbar__nav-controls {
+  padding: 6px 8px 8px;
+  border-bottom: 1px solid var(--tov-border);
+  margin-bottom: 4px;
+}
+
+.tov-topbar__nav-canon-row {
+  display: flex;
+  gap: 2px;
+  background: var(--tov-ink-ghost);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.tov-topbar__nav-canon-btn {
+  flex: 1;
+  padding: 5px 8px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  color: var(--tov-ink-faint);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tov-topbar__nav-canon-btn:hover {
+  color: var(--tov-ink-secondary);
+}
+
+.tov-topbar__nav-canon-btn--active {
+  background: var(--tov-accent-light);
+  color: var(--tov-gold);
+  font-weight: 600;
+}
+
+.tov-topbar__nav-toggles {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.tov-topbar__nav-pill {
+  padding: 4px 10px;
+  background: none;
+  border: 1px solid var(--tov-border);
+  border-radius: var(--radius-full);
+  font-family: var(--font-ui);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  color: var(--tov-ink-faint);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tov-topbar__nav-pill:hover {
+  border-color: var(--tov-border-strong);
+  color: var(--tov-ink-secondary);
+}
+
+.tov-topbar__nav-pill--active {
+  background: var(--tov-accent-light);
+  border-color: var(--tov-accent);
+  color: var(--tov-accent);
+  font-weight: 600;
+}
+
+.tov-topbar__nav-pill--disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.tov-topbar__nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tov-topbar__nav-book {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--tov-ink);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tov-topbar__nav-book:hover:not(:disabled) {
+  background: var(--tov-mist);
+}
+
+.tov-topbar__nav-book--current { color: var(--tov-gold); }
+.tov-topbar__nav-book--locked { color: var(--tov-ink-faint); cursor: default; }
+
+.tov-topbar__nav-soon {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: var(--tov-ink-faint);
+  letter-spacing: 0.04em;
+}
+
+.tov-topbar__nav-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 10px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tov-ink);
+  cursor: pointer;
+  margin-bottom: 4px;
+  transition: background 0.15s ease;
+}
+
+.tov-topbar__nav-back:hover { background: var(--tov-mist); }
+
+.tov-topbar__nav-chapters {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  padding: 4px;
+}
+
+.tov-topbar__nav-ch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--tov-ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tov-topbar__nav-ch:hover:not(.tov-topbar__nav-ch--locked) {
+  background: var(--tov-mist);
+}
+
+.tov-topbar__nav-ch--current {
+  background: var(--tov-accent-light);
+  color: var(--tov-gold);
+}
+
+.tov-topbar__nav-ch--locked { color: var(--tov-ink-ghost); cursor: default; }
+
+.tov-topbar__nav-note {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  color: var(--tov-ink-faint);
+  padding: 8px 10px 4px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .tov-topbar { top: 12px; }
+  .tov-topbar__spectrum { display: none; }
+  .tov-topbar__nav-dropdown { min-width: 180px; }
+}
+
+
+/* ============================================================
+   7. EVIDENCE PANEL
+   ============================================================ */
+
+/* Backdrop */
+.tov-panel__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+  pointer-events: none;
+  z-index: 999;
+}
+
+.tov-panel__backdrop--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Panel — floating glass card */
+.tov-panel {
+  position: fixed;
+  right: 24px;
+  top: 72px;
+  bottom: 72px;
+  width: 380px;
+  background: rgba(12, 12, 12, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  backdrop-filter: blur(32px) saturate(1.2);
+  -webkit-backdrop-filter: blur(32px) saturate(1.2);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5),
+              0 0 0 1px rgba(255, 255, 255, 0.02),
+              inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  z-index: 1000;
+  transform: translateX(calc(100% + 48px));
+  transition: transform 0.4s var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tov-panel--open {
+  transform: translateX(0);
+}
+
+/* Mobile drag handle — signals bottom-sheet affordance */
+.tov-panel__drag-handle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .tov-panel__drag-handle {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 4px;
+    flex-shrink: 0;
+  }
+
+  .tov-panel__drag-bar {
+    width: 36px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: var(--tov-ink-ghost);
+  }
+}
+
+/* Panel header with close button */
+.tov-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 8px;
+  flex-shrink: 0;
+}
+
+.tov-panel__close {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-full);
+  color: var(--tov-ink-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tov-panel__close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--tov-ink);
+}
+
+/* Header info & title */
+.tov-panel__header-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.tov-panel__title {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tov-ink);
+  line-height: 1.3;
+}
+
+.tov-panel__subtitle {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--tov-ink-secondary);
+  margin-top: 2px;
+}
+
+/* Tabs — segmented glass control */
+.tov-panel__tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 16px 12px;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.tov-panel__tab {
+  flex: 1;
+  padding: 8px 8px;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--tov-ink-faint);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.tov-panel__tab:hover {
+  color: var(--tov-ink-secondary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tov-panel__tab--active {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--tov-ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.tov-panel__tab:focus-visible {
+  outline: 2px solid var(--tov-accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-md);
+}
+
+/* Content area */
+.tov-panel__content {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+  overscroll-behavior: contain;
+}
+
+.tov-panel__content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.tov-panel__content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tov-panel__content::-webkit-scrollbar-thumb {
+  background: var(--tov-ink-ghost);
+  border-radius: var(--radius-full);
+}
+
+/* Mobile: bottom sheet glass card */
+@media (max-width: 900px) {
+  .tov-panel {
+    width: 100%;
+    height: 75vh;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(100%);
+    background: rgba(12, 12, 12, 0.92);
+  }
+
+  .tov-panel--open {
+    transform: translateY(0);
+  }
+
+  .tov-panel__tabs { padding: 0 16px; }
+  .tov-panel__content { padding: 20px 16px; }
+  .tov-panel__tab { padding: 10px 12px; font-size: 0.75rem; }
+}
+
+
+/* ============================================================
+   8. OVERVIEW TAB
+   ============================================================ */
+
+.tov-overview__source {
+  text-align: center;
+  padding: var(--space-6) 0 var(--space-4);
+  border-bottom: 1px solid var(--tov-border);
+  margin-bottom: var(--space-4);
+}
+
+.tov-overview__source-word {
+  font-family: var(--font-body);
+  font-size: 32px;
+  font-style: italic;
+  color: var(--tov-ink);
+  line-height: 1.2;
+  margin-bottom: var(--space-2);
+}
+
+.tov-overview__transliteration {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--tov-ink-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.tov-overview__strongs {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--tov-ink-secondary);
+  letter-spacing: 0.04em;
+  background: var(--tov-ink-ghost);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+}
+
+.tov-overview__confidence-bar {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--tov-border);
+  overflow: hidden;
+}
+
+.tov-overview__confidence-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.tov-overview__note {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--tov-ink);
+}
+
+.tov-overview__alternatives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 0;
+}
+
+.tov-overview__alt-pill {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--tov-ink-ghost);
+  color: var(--tov-ink);
+  border: 1px solid transparent;
+}
+
+.tov-overview__alt-pill--preferred {
+  background: var(--tov-accent-light);
+  color: var(--tov-accent);
+  border-color: var(--tov-accent);
+  font-weight: 600;
+}
+
+.tov-overview__parsing {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--tov-border);
+}
+
+.tov-overview__parsing-cell {
+  padding: 6px 10px;
+  background: var(--tov-surface);
+}
+
+.tov-overview__parsing-cell:nth-child(even) {
+  background: var(--tov-ink-ghost);
+}
+
+.tov-overview__parsing-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  color: var(--tov-ink-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+
+.tov-overview__parsing-value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--tov-ink);
+}
+
+
+/* ============================================================
+   9. VARIANTS TAB
+   ============================================================ */
+
+.tov-variant-card {
+  border: 1px solid var(--tov-border);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.tov-variant-card:hover {
+  border-color: var(--tov-border-strong);
+}
+
+.tov-variant__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.tov-variant__badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+
+.tov-variant__badge--alexandrian {
+  background: var(--confidence-high-bg);
+  color: var(--confidence-high);
+}
+
+.tov-variant__badge--byzantine {
+  background: var(--confidence-mid-bg);
+  color: var(--confidence-mid);
+}
+
+.tov-variant__badge--western {
+  background: var(--confidence-low-bg);
+  color: var(--confidence-low);
+}
+
+.tov-variant__badge--caesarean {
+  background: rgba(140, 120, 200, 0.12);
+  color: #a090d0;
+}
+
+.tov-variant__badge--mixed,
+.tov-variant__badge--singular {
+  background: var(--tov-ink-ghost);
+  color: var(--tov-ink-secondary);
+}
+
+.tov-variant__weight {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--tov-ink-secondary);
+}
+
+.tov-variant__reading {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-style: italic;
+  color: var(--tov-ink);
+  line-height: 1.5;
+  margin-bottom: var(--space-2);
+}
+
+.tov-variant__manuscripts {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-secondary);
+  line-height: 1.5;
+}
+
+.tov-variant__diff {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  border: 1px solid var(--tov-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+  overflow-x: auto;
+}
+
+.tov-variant__diff-removed {
+  background: var(--confidence-low-bg);
+  color: var(--confidence-low);
+  padding: 2px 4px;
+  border-radius: 2px;
+  text-decoration: line-through;
+}
+
+.tov-variant__diff-added {
+  background: var(--confidence-high-bg);
+  color: var(--confidence-high);
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+
+/* ============================================================
+   10. SCHOLARS TAB
+   ============================================================ */
+
+.tov-scholar {
+  display: flex;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--tov-border);
+  margin-bottom: var(--space-4);
+}
+
+.tov-scholar:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.tov-scholar__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tov-scholar__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tov-scholar__name {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tov-ink);
+  margin-bottom: 2px;
+}
+
+.tov-scholar__affiliation {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--tov-ink-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.tov-scholar__note {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--tov-ink);
+}
+
+.tov-critique {
+  border-left: 3px solid var(--tov-border-strong);
+  padding-left: var(--space-4);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.tov-critique__author {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tov-ink);
+  margin-bottom: 4px;
+}
+
+.tov-critique__role {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-secondary);
+  margin-left: var(--space-2);
+  font-weight: 400;
+}
+
+.tov-critique__content {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--tov-ink);
+}
+
+.tov-critique__proposal {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--tov-accent);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--tov-accent-light);
+  border-radius: var(--radius-sm);
+}
+
+.tov-critique__status {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  margin-top: var(--space-2);
+}
+
+.tov-critique__status--open {
+  background: var(--confidence-mid-bg);
+  color: var(--confidence-mid);
+}
+
+.tov-critique__status--resolved {
+  background: var(--confidence-high-bg);
+  color: var(--confidence-high);
+}
+
+.tov-critique__status--rejected {
+  background: var(--tov-ink-ghost);
+  color: var(--tov-ink-secondary);
+}
+
+
+/* ============================================================
+   11. CHANGELOG TAB — git-log aesthetic
+   ============================================================ */
+
+.tov-changelog {
+  position: relative;
+}
+
+/* Timeline spine */
+.tov-changelog__line {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--tov-border-strong);
+}
+
+.tov-changelog__entry {
+  position: relative;
+  padding-left: 32px;
+  margin-bottom: 24px;
+}
+
+.tov-changelog__entry:last-child {
+  margin-bottom: 0;
+}
+
+/* Timeline dot */
+.tov-changelog__dot {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tov-accent);
+  border: 2px solid var(--tov-surface);
+  z-index: 1;
+}
+
+/* First entry gets a larger, filled dot */
+.tov-changelog__entry:first-child .tov-changelog__dot {
+  width: 11px;
+  height: 11px;
+  left: 5px;
+  top: 3px;
+  box-shadow: 0 0 0 3px var(--tov-accent-light);
+}
+
+.tov-changelog__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.tov-changelog__version {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--tov-ink-ghost);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--tov-ink);
+  letter-spacing: 0.02em;
+}
+
+.tov-changelog__date {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-secondary);
+}
+
+.tov-changelog__author {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-secondary);
+}
+
+.tov-changelog__author::before {
+  content: '\2014\00a0';
+  opacity: 0.5;
+}
+
+.tov-changelog__description {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--tov-ink);
+  margin-bottom: var(--space-2);
+}
+
+/* Diff block — the signature visual feature */
+.tov-changelog__diff {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border: 1px solid var(--tov-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: var(--space-2);
+  line-height: 1.6;
+}
+
+.tov-changelog__diff-line {
+  padding: 4px 12px;
+  border-left: 3px solid transparent;
+}
+
+.tov-changelog__diff-line--removed {
+  background: var(--confidence-low-bg);
+  color: var(--confidence-low);
+  padding: 4px 12px;
+  border-left: 3px solid var(--confidence-low);
+}
+
+.tov-changelog__diff-line--added {
+  background: var(--confidence-high-bg);
+  color: var(--confidence-high);
+  padding: 4px 12px;
+  border-left: 3px solid var(--confidence-high);
+}
+
+.tov-changelog__diff-line--removed::before {
+  content: '\2212\00a0';
+  opacity: 0.6;
+}
+
+.tov-changelog__diff-line--added::before {
+  content: '+\00a0';
+  opacity: 0.6;
+}
+
+/* Empty state */
+.tov-changelog__empty {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--tov-ink-secondary);
+  font-style: italic;
+  text-align: center;
+  padding: var(--space-8) 0;
+}
+
+
+/* ============================================================
+   12. COMMAND PALETTE
+   ============================================================ */
+
+.tov-command-palette {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 20vh;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.tov-command-palette__box {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(15, 15, 15, 0.9);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  overflow: hidden;
+  margin: 0 16px;
+}
+
+.tov-command-palette__input {
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  color: var(--tov-ink);
+  outline: none;
+}
+
+.tov-command-palette__input::placeholder {
+  color: var(--tov-ink-faint);
+}
+
+.tov-command-palette__results {
+  max-height: 300px;
+  overflow-y: auto;
+  border-top: 1px solid var(--tov-border);
+}
+
+.tov-command-palette__result {
+  padding: 10px 20px;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--tov-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  transition: background var(--duration-fast) ease;
+}
+
+.tov-command-palette__result:hover,
+.tov-command-palette__result--active {
+  background: var(--tov-ink-ghost);
+}
+
+.tov-command-palette__result-key {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-secondary);
+  background: var(--tov-border);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.tov-command-palette__empty {
+  padding: 24px 20px;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--tov-ink-secondary);
+  text-align: center;
+  font-style: italic;
+}
+
+
+/* ============================================================
+   12b. OVERVIEW TAB (BEM)
+   ============================================================ */
+
+.tov-overview {
+  padding: var(--space-4) 0;
+}
+
+.tov-overview__source {
+  text-align: center;
+  padding: var(--space-6) 0 var(--space-4);
+  border-bottom: 1px solid var(--tov-border);
+  margin-bottom: var(--space-4);
+}
+
+.tov-overview__source-word {
+  font-family: var(--font-body);
+  font-size: 2rem;
+  font-style: italic;
+  color: var(--tov-ink);
+  line-height: 1.2;
+  margin-bottom: var(--space-2);
+}
+
+.tov-overview__source-translit {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--tov-ink-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.tov-overview__source-strongs {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--tov-ink-secondary);
+  letter-spacing: 0.04em;
+}
+
+.tov-overview__section {
+  margin-bottom: var(--space-4);
+}
+
+.tov-overview__label {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--tov-ink-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.tov-overview__confidence-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-1);
+}
+
+.tov-overview__confidence-value {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tov-overview__confidence-value--high { color: var(--confidence-high); }
+.tov-overview__confidence-value--mid { color: var(--confidence-mid); }
+.tov-overview__confidence-value--low { color: var(--confidence-low); }
+
+.tov-overview__confidence-track {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--tov-border);
+  overflow: hidden;
+}
+
+.tov-overview__confidence-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.tov-overview__confidence-fill--high { background: var(--confidence-high); }
+.tov-overview__confidence-fill--mid { background: var(--confidence-mid); }
+.tov-overview__confidence-fill--low { background: var(--confidence-low); }
+
+/* Collapsible text */
+.tov-overview__collapsible {
+  margin-top: var(--space-2);
+}
+
+.tov-overview__text {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--tov-ink);
+  margin: 0;
+}
+
+.tov-overview__text--clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tov-overview__expand-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tov-accent);
+  cursor: pointer;
+  margin-top: var(--space-1);
+}
+
+.tov-overview__expand-btn:hover {
+  text-decoration: underline;
+}
+
+.tov-overview__editorial-text .tov-overview__text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Callout box */
+.tov-overview__callout {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--tov-gold-light);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--tov-gold);
+}
+
+.tov-overview__callout--question {
+  background: var(--tov-gold-light);
+}
+
+.tov-overview__callout-text {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--tov-ink);
+  margin: 0;
+}
+
+.tov-overview__callout-text--italic {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Alternatives */
+.tov-overview__alternatives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tov-overview__alt-chip {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--tov-ink-ghost);
+  color: var(--tov-ink);
+  border: 1px solid transparent;
+}
+
+.tov-overview__alt-chip--preferred {
+  background: var(--tov-accent-light);
+  color: var(--tov-accent);
+  border-color: var(--tov-accent);
+  font-weight: 600;
+}
+
+.tov-overview__alt-badge {
+  margin-left: 4px;
+  font-size: 0.6875rem;
+  opacity: 0.7;
+}
+
+/* Parsing grid */
+.tov-overview__parsing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--tov-border);
+}
+
+.tov-overview__parsing-cell {
+  padding: 6px 10px;
+  background: var(--tov-surface);
+}
+
+.tov-overview__parsing-cell--alt {
+  background: var(--tov-ink-ghost);
+}
+
+.tov-overview__parsing-label {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  color: var(--tov-ink-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+
+.tov-overview__parsing-value {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--tov-ink);
+}
+
+/* Cross references */
+.tov-overview__refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tov-overview__ref-chip {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: var(--tov-ink-ghost);
+  color: var(--tov-ink-secondary);
+}
+
+/* Empty state */
+.tov-overview__empty {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--tov-ink-secondary);
+  font-style: italic;
+  padding: var(--space-6) 0;
+  text-align: center;
+}
+
+
+/* ============================================================
+   12c. SCHOLARS TAB (BEM)
+   ============================================================ */
+
+.tov-scholars {
+  padding: var(--space-4) 0;
+}
+
+.tov-scholars--empty {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+
+.tov-scholars__empty-text {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--tov-ink-secondary);
+  font-style: italic;
+}
+
+.tov-scholars__section-label {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--tov-ink-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tov-scholars__section-count {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-faint);
+  font-weight: 400;
+}
+
+/* Scholar note card */
+.tov-scholar-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--tov-border);
+  margin-bottom: var(--space-3);
+  background: var(--tov-surface);
+}
+
+.tov-scholar-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.tov-scholar-card__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.tov-scholar-card__info {
+  min-width: 0;
+  flex: 1;
+}
+
+.tov-scholar-card__name {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tov-ink);
+  line-height: 1.3;
+}
+
+.tov-scholar-card__affiliation {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--tov-ink-secondary);
+  line-height: 1.3;
+}
+
+.tov-scholar-card__badge {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: var(--tov-ink-ghost);
+  color: var(--tov-ink-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  margin-top: 4px;
+  align-self: flex-start;
+}
+
+.tov-scholar-card__note {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--tov-ink);
+  margin: 0;
+}
+
+.tov-scholar-card__date {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-faint);
+  margin-top: var(--space-3);
+}
+
+/* Divider */
+.tov-scholars__divider {
+  height: 1px;
+  background: var(--tov-border-strong);
+  margin: var(--space-4) 0;
+}
+
+/* Critique card */
+.tov-critique-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--tov-border);
+  margin-bottom: var(--space-3);
+  background: var(--tov-surface);
+}
+
+.tov-critique-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.tov-critique-card__author-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tov-critique-card__author {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tov-ink);
+}
+
+.tov-critique-card__role {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  background: var(--tov-ink-ghost);
+  color: var(--tov-ink-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tov-critique-card__status {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tov-critique-card__status--open {
+  background: var(--confidence-mid-bg);
+  color: var(--confidence-mid);
+}
+
+.tov-critique-card__status--resolved {
+  background: var(--confidence-high-bg);
+  color: var(--confidence-high);
+}
+
+.tov-critique-card__status--rejected {
+  background: var(--confidence-low-bg);
+  color: var(--confidence-low);
+}
+
+.tov-critique-card__content {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--tov-ink);
+  margin: 0;
+}
+
+/* Proposed rendering */
+.tov-critique-card__proposed {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--tov-accent-light);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--tov-accent);
+}
+
+.tov-critique-card__proposed-label {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--tov-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.tov-critique-card__proposed-value {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--tov-ink);
+  font-weight: 500;
+}
+
+/* Footer: reactions + date */
+.tov-critique-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
+
+.tov-critique-card__reactions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.tov-critique-card__reaction-btn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--tov-border);
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-secondary);
+  cursor: pointer;
+  transition: background var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.tov-critique-card__reaction-btn:hover {
+  background: var(--tov-ink-ghost);
+  border-color: var(--tov-border-strong);
+}
+
+.tov-critique-card__reaction-btn--active {
+  background: var(--tov-gold-light);
+  border-color: var(--tov-gold);
+  color: var(--tov-gold);
+  font-weight: 600;
+}
+
+.tov-critique-card__date {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-faint);
+}
+
+/* Resolution */
+.tov-critique-card__resolution {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--tov-border);
+}
+
+.tov-critique-card__resolution-label {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--tov-ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.tov-critique-card__resolution-text {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--tov-ink-secondary);
+  margin: 0;
+  font-style: italic;
+}
+
+
+/* ============================================================
+   13. LECTIO CONTROLS
+   ============================================================ */
+
+/* Lectio: hide normal reader chrome */
+.tov-root[data-mode="lectio"] .tov-main {
+  display: none;
+}
+
+.tov-root[data-mode="lectio"]::before,
+.tov-root[data-mode="lectio"]::after {
+  display: none;
+}
+
+/* Ambient warm gradient background — slowly breathing */
+.tov-lectio__ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(201, 169, 110, 0.05) 0%, transparent 60%),
+    radial-gradient(circle at 30% 80%, rgba(201, 169, 110, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 70% 20%, rgba(140, 100, 60, 0.03) 0%, transparent 40%),
+    var(--tov-paper);
+  animation: lectio-breathe 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes lectio-breathe {
+  0% { opacity: 0.85; }
+  100% { opacity: 1; }
+}
+
+/* Lectio verse display — fullscreen centered, with entrance */
+.tov-lectio__verse {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 64px 40px 160px;
+  z-index: 100;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.tov-lectio__verse--entered {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tov-lectio__verse-text {
+  font-family: var(--font-body);
+  font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+  line-height: 2.1;
+  color: var(--tov-ink);
+  text-align: center;
+  max-width: 640px;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+/* Word states: unread → active → read */
+.tov-lectio__word {
+  opacity: 0.2;
+  transition: opacity 0.6s ease, text-shadow 0.6s ease, color 0.6s ease;
+}
+
+.tov-lectio__word--active {
+  opacity: 1;
+  color: var(--tov-gold);
+  text-shadow:
+    0 0 20px var(--tov-gold-glow),
+    0 0 50px rgba(201, 169, 110, 0.15),
+    0 0 80px rgba(201, 169, 110, 0.06);
+}
+
+.tov-lectio__word--read {
+  opacity: 0.55;
+  color: var(--tov-ink);
+  text-shadow: none;
+}
+
+/* Progress line — thin gold at bottom of verse area */
+.tov-lectio__progress {
+  width: 120px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 1px;
+  margin-top: 48px;
+  overflow: hidden;
+}
+
+.tov-lectio__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--tov-gold), rgba(201, 169, 110, 0.5));
+  border-radius: 1px;
+  transition: width 0.6s ease;
+}
+
+/* Verse reference — anchored below progress, persists through blackout */
+.tov-lectio__verse-ref {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--tov-gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 24px;
+  opacity: 0.4;
+  transition: opacity 0.8s ease;
+}
+
+.tov-lectio__verse--blackout .tov-lectio__verse-ref {
+  opacity: 0.3;
+}
+
+/* Prompt phase: verse ref comes back, progress stays visible */
+.tov-lectio__verse--prompt .tov-lectio__verse-ref {
+  opacity: 0.6;
+}
+
+.tov-lectio__verse--prompt .tov-lectio__progress {
+  opacity: 0.5;
+}
+
+/* Verse stack — positions text and replay hint in same spot */
+.tov-lectio__verse-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100px;
+}
+
+/* Blackout: verse text fades out */
+.tov-lectio__verse--blackout .tov-lectio__verse-text {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+/* Replay hint — positioned over the verse text, no layout shift */
+.tov-lectio__replay-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-faint);
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tov-lectio__replay-hint--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 480px) {
+  .tov-lectio__verse {
+    padding: 48px 24px 140px;
+  }
+  .tov-lectio__verse-text {
+    max-width: 100%;
+  }
+}
+
+/* Frosted glass controls pill */
+.tov-lectio {
+  position: fixed;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--tov-glass-bg);
+  backdrop-filter: blur(var(--tov-glass-blur));
+  -webkit-backdrop-filter: blur(var(--tov-glass-blur));
+  border-radius: var(--radius-full);
+  border: 1px solid var(--tov-glass-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  opacity: 1;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.tov-lectio--faded {
+  opacity: 0.25;
+}
+
+.tov-lectio:hover {
+  opacity: 1;
+}
+
+.tov-lectio__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tov-lectio__nav-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--tov-glass-border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--tov-light-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--duration-fast) ease,
+              color var(--duration-fast) ease,
+              border-color var(--duration-fast) ease;
+}
+
+.tov-lectio__nav-btn:hover:not(:disabled) {
+  background: var(--tov-mist);
+  color: var(--tov-light-text);
+  border-color: var(--tov-light-faint);
+}
+
+.tov-lectio__nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.tov-lectio__nav-btn:focus-visible {
+  outline: 2px solid var(--tov-gold);
+  outline-offset: 2px;
+}
+
+.tov-lectio__counter {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--tov-light-faint);
+  min-width: 48px;
+  text-align: center;
+}
+
+.tov-lectio__ambient-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--tov-glass-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tov-light-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: var(--space-2);
+  transition: color var(--duration-fast) ease,
+              background var(--duration-fast) ease,
+              border-color var(--duration-fast) ease;
+}
+
+.tov-lectio__ambient-btn:hover {
+  background: var(--tov-mist);
+  color: var(--tov-light-text);
+  border-color: var(--tov-light-faint);
+}
+
+.tov-lectio__ambient-btn--active {
+  color: var(--tov-gold);
+  border-color: rgba(184, 146, 42, 0.3);
+}
+
+
+/* ============================================================
+   14. JOURNEY CARD
+   ============================================================ */
+
+/* Editorial completion card — no glass, no gimmicks, just typography */
+.tov-journey {
+  max-width: 360px;
+  margin: var(--space-16) auto var(--space-20);
+  padding: 0;
+  text-align: center;
+}
+
+.tov-journey__rule {
+  width: 60px;
+  height: 1px;
+  background: var(--tov-accent);
+  opacity: 0.3;
+  margin: 0 auto;
+}
+
+.tov-journey__label {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tov-accent);
+  margin: var(--space-6) 0 var(--space-1);
+}
+
+.tov-journey__heading {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--tov-ink);
+  margin: 0 0 var(--space-6);
+}
+
+.tov-journey__stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.tov-journey__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tov-journey__stat-value {
+  font-family: var(--font-ui);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--tov-ink);
+}
+
+.tov-journey__stat-label {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--tov-ink-faint);
+  letter-spacing: 0.02em;
+}
+
+.tov-journey__stat-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.tov-journey__stat-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--tov-border);
+}
+
+.tov-journey__badge {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tov-gold);
+  margin: 0 0 var(--space-6);
+}
+
+.tov-journey__continue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--tov-ink-secondary);
+  background: none;
+  border: 1px solid var(--tov-border);
+  border-radius: var(--radius-full);
+  padding: 6px 20px;
+  cursor: pointer;
+  margin-bottom: var(--space-6);
+  transition: color var(--duration-fast) ease,
+              border-color var(--duration-fast) ease;
+}
+
+.tov-journey__continue:hover {
+  color: var(--tov-ink);
+  border-color: var(--tov-border-strong);
+}
+
+.tov-journey__continue:focus-visible {
+  outline: 2px solid var(--tov-accent);
+  outline-offset: 2px;
+}
+
+
+/* ============================================================
+   15. WORD TOOLTIP (Read mode)
+   ============================================================ */
+
+.tov-word__tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 20, 0.9);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.75em;
+  font-family: var(--font-ui);
+  line-height: 1.4;
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 10000;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Tooltip arrow */
+.tov-word__tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(20, 20, 20, 0.9);
+}
+
+
+/* ============================================================
+   16. AI ASK BOX
+   ============================================================ */
+
+.tov-ask {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  background: var(--tov-surface);
+  border: 1px solid var(--tov-border);
+  border-radius: var(--radius-md);
+}
+
+.tov-ask__input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--tov-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--tov-ink);
+  background: var(--tov-paper);
+  outline: none;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.tov-ask__input:focus {
+  border-color: var(--tov-accent);
+}
+
+.tov-ask__response {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--tov-ink);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--tov-border);
+}
+
+
+/* ============================================================
+   17. CONFIDENCE RING & BAR (shared components)
+   ============================================================ */
+
+.tov-confidence-ring {
+  display: inline-block;
+}
+
+.tov-confidence-bar {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--tov-border);
+  overflow: hidden;
+}
+
+.tov-confidence-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.tov-confidence-bar__fill--high {
+  background: var(--confidence-high);
+}
+
+.tov-confidence-bar__fill--mid {
+  background: var(--confidence-mid);
+}
+
+.tov-confidence-bar__fill--low {
+  background: var(--confidence-low);
+}
+
+
+/* ============================================================
+   18. LABEL UTILITY
+   ============================================================ */
+
+.tov-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tov-ink-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+/* ============================================================
+   19. LOADING STATES
+   ============================================================ */
+
+.tov-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--tov-paper);
+}
+
+.tov-loading__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tov-gold);
+  animation: tov-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes tov-pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* ============================================================
+   20. SCROLLBAR & SELECTION
+   ============================================================ */
+
+/* Custom selection color */
+.tov-root ::selection {
+  background: rgba(184, 146, 42, 0.2);
+  color: inherit;
+}
+
+.tov-root ::-moz-selection {
+  background: rgba(184, 146, 42, 0.2);
+  color: inherit;
+}
+
+
+/* ============================================================
+   21. SMOOTH SCROLL BEHAVIOR
+   ============================================================ */
+
+html:has(.tov-root) {
+  scroll-behavior: smooth;
+}
+
+
+/* ============================================================
+   22. FOCUS MANAGEMENT
+   ============================================================ */
+
+/* Remove default focus outlines, provide consistent ones */
+.tov-root *:focus {
+  outline: none;
+}
+
+.tov-root *:focus-visible {
+  outline: 2px solid var(--tov-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+
+/* ============================================================
+   23. PRINT STYLES
+   ============================================================ */
+
+@media print {
+  .tov-dashboard,
+  .tov-topbar,
+  .tov-panel,
+  .tov-panel__backdrop,
+  .tov-mode-selector,
+  .tov-lectio,
+  .tov-command-palette,
+  .tov-journey,
+  .tov-ask {
+    display: none !important;
+  }
+
+  .tov-root {
+    background: var(--tov-surface);
+    color: #000;
+  }
+
+  .tov-main {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .tov-verse {
+    break-inside: avoid;
+  }
+
+  .tov-verse--dimmed {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .tov-word {
+    cursor: default;
+  }
+
+  .tov-section-break {
+    break-before: always;
+    padding-top: 24px;
+  }
+}
+
+
+/* ============================================================
+   24. PARCHMENT THEME OVERRIDES
+   Warm cream light theme. Glass becomes frosted white,
+   backgrounds flip to cream, illustration turns navy blue.
+   ============================================================ */
+
+/* ── Topbar: frosted white glass ── */
+.tov-root[data-theme="parchment"] .tov-topbar--folio {
+  background: rgba(245, 240, 230, 0.75);
+  border: none;
+  border-bottom: 1px solid rgba(26, 24, 21, 0.05);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  box-shadow: none;
+  padding: 0 24px;
+}
+
+.tov-root[data-theme="parchment"] .tov-topbar__folio-book,
+.tov-root[data-theme="parchment"] .tov-topbar__folio-ch {
+  color: rgba(26, 24, 21, 0.7);
+}
+
+.tov-root[data-theme="parchment"] .tov-topbar__folio-dot {
+  color: rgba(26, 24, 21, 0.25);
+}
+
+.tov-root[data-theme="parchment"] .tov-topbar__chevron {
+  color: rgba(26, 24, 21, 0.35);
+}
+
+/* ── Nav dropdown: parchment glass override ── */
+.tov-root[data-theme="parchment"] .tov-topbar__nav-dropdown {
+  background: rgba(248, 244, 236, 0.97);
+  border: 1px solid rgba(26, 24, 21, 0.06);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(26, 24, 21, 0.03);
+}
+
+.tov-root[data-theme="parchment"] .tov-topbar__nav-ch--current {
+  background: var(--tov-accent);
+  color: #fff;
+}
+
+.tov-root[data-theme="parchment"] .tov-topbar__nav-ch--locked {
+  color: rgba(26, 24, 21, 0.18);
+}
+
+/* Parchment nav-back, study controls: tokens handle colors */
+
+
+/* ── Hero + Section breaks: see cobalt overrides below ── */
+
+.tov-root[data-theme="parchment"] .tov-section-break__label {
+  color: rgba(26, 24, 21, 0.85);
+  opacity: 0.5;
+}
+
+/* ── Panel: light ── */
+.tov-root[data-theme="parchment"] .tov-panel {
+  background: #F8F3E9;
+  border-left-color: rgba(26, 24, 21, 0.08);
+}
+
+.tov-root[data-theme="parchment"] .tov-panel__backdrop--visible {
+  background: rgba(245, 240, 230, 0.6);
+}
+
+/* ── Keyboard shortcuts: light ── */
+.tov-root[data-theme="parchment"] .tov-topbar__shortcuts {
+  background: rgba(248, 244, 236, 0.97);
+  border-color: rgba(26, 24, 21, 0.1);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
+}
+
+.tov-root[data-theme="parchment"] .tov-topbar__shortcuts-backdrop {
+  background: rgba(245, 240, 230, 0.5);
+}
+
+.tov-root[data-theme="parchment"] .tov-topbar__kbd {
+  background: rgba(26, 24, 21, 0.06);
+  border-color: rgba(26, 24, 21, 0.1);
+  color: rgba(26, 24, 21, 0.7);
+}
+
+/* ── Parchment: verse numbers — bold dark yellow ── */
+.tov-root[data-theme="parchment"] .tov-verse__number {
+  color: #996B00;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.tov-root[data-theme="parchment"] .tov-verse {
+  color: #262828;
+  opacity: 1;
+}
+
+/* ── Parchment: cobalt ambient glow, editorial grain ── */
+.tov-root[data-theme="parchment"]::after {
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 15%, rgba(26, 58, 156, 0.05) 0%, transparent 60%),
+    radial-gradient(circle at 50% 100%, rgba(237, 163, 152, 0.03) 0%, transparent 35%);
+}
+
+.tov-root[data-theme="parchment"]::before {
+  mix-blend-mode: multiply;
+  opacity: 0.025;
+}
+
+/* Parchment study verse cards: tokens handle this now */
+
+/* ── Parchment: pink eraser for word highlights ── */
+.tov-root[data-theme="parchment"] .tov-word--high {
+  border-bottom-color: rgba(26, 58, 156, 0.45);
+}
+.tov-root[data-theme="parchment"] .tov-word--mid {
+  border-bottom-color: rgba(237, 163, 152, 0.55);
+}
+.tov-root[data-theme="parchment"] .tov-word--low {
+  border-bottom-color: rgba(220, 38, 38, 0.4);
+}
+
+/* ── Parchment: cobalt-tinted hero rule ── */
+.tov-root[data-theme="parchment"] .tov-hero__folio-rule::before,
+.tov-root[data-theme="parchment"] .tov-hero__folio-rule::after {
+  background: linear-gradient(90deg, transparent, rgba(26, 58, 156, 0.25), transparent);
+}
+.tov-root[data-theme="parchment"] .tov-hero__folio-rule-diamond {
+  color: #1A3A9C;
+}
+
+/* ── Parchment: section breaks use cobalt ── */
+.tov-root[data-theme="parchment"] .tov-section-break::before {
+  background: linear-gradient(90deg, transparent, #1A3A9C, transparent);
+  opacity: 0.3;
+}
+
+
+/* ============================================================
+   25. CANDLELIGHT THEME OVERRIDES
+   Warm amber sunset. Elasti + Dessn vibes.
+   ============================================================ */
+
+/* ── Candlelight: amber + sienna ambient glow — bold, warm ── */
+.tov-root[data-theme="candlelight"]::after {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 15%, rgba(212, 130, 74, 0.25) 0%, transparent 55%),
+    radial-gradient(circle at 25% 75%, rgba(196, 107, 80, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 75% 85%, rgba(212, 130, 74, 0.10) 0%, transparent 40%),
+    radial-gradient(ellipse 120% 60% at 50% 100%, rgba(26, 19, 16, 0.5) 0%, transparent 50%);
+}
+
+/* ── Candlelight: study mode verse cards ── */
+.tov-root[data-theme="candlelight"][data-mode="study"] .tov-verse {
+  background: rgba(240, 225, 205, 0.03);
+  border-color: rgba(240, 225, 205, 0.05);
+}
+
+.tov-root[data-theme="candlelight"][data-mode="study"] .tov-verse:hover {
+  background: rgba(240, 225, 205, 0.06);
+  border-color: rgba(212, 130, 74, 0.18);
+  box-shadow: 0 0 24px rgba(212, 130, 74, 0.08);
+}
+
+/* ── Candlelight: warm amber hero rule ── */
+.tov-root[data-theme="candlelight"] .tov-hero__folio-rule::before,
+.tov-root[data-theme="candlelight"] .tov-hero__folio-rule::after {
+  background: linear-gradient(90deg, transparent, rgba(212, 130, 74, 0.3), transparent);
+}
+
+/* ── Candlelight: verse text more visible ── */
+.tov-root[data-theme="candlelight"] .tov-verse {
+  color: rgba(240, 225, 205, 0.95);
+}
+
+.tov-root[data-theme="candlelight"] .tov-verse__number {
+  opacity: 0.45;
+}
+
+
+/* ============================================================
+   26. STUDY MODE TOPBAR GLASS (DARK THEMES)
+   On vesper/candlelight, study mode has a second row of controls.
+   Without a background, scrolled text bleeds through. Add frosted
+   glass backdrop.
+   ============================================================ */
+
+/* Glass only appears after scrolling down (tov-topbar--scrolled) */
+.tov-root[data-mode="study"] .tov-topbar--folio.tov-topbar--scrolled {
+  background: rgba(9, 9, 11, 0.7);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  padding: 0 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tov-root[data-theme="candlelight"][data-mode="study"] .tov-topbar--folio.tov-topbar--scrolled {
+  background: rgba(26, 19, 16, 0.75);
+  border-color: rgba(212, 130, 74, 0.08);
+}
+
+.tov-root[data-theme="parchment"][data-mode="study"] .tov-topbar--folio.tov-topbar--scrolled {
+  background: rgba(245, 240, 230, 0.85);
+  border-color: rgba(26, 24, 21, 0.06);
+}
+
+
+/* ============================================================
+   27. PROSE LAYOUT
+   When data-layout="prose", verses flow as continuous prose
+   paragraphs. Verse numbers become small superscript markers.
+   Section breaks are hidden via JSX conditional.
+   ============================================================ */
+
+.tov-root[data-layout="prose"] .tov-verse {
+  display: inline;
+  margin-bottom: 0;
+}
+
+.tov-root[data-layout="prose"] .tov-verse__number {
+  font-size: 0.48rem;
+  opacity: 0.3;
+  margin-right: 2px;
+  vertical-align: super;
+  line-height: 0;
+}
+
+/* Prose: study mode verse cards revert to inline-block with subtle separator */
+.tov-root[data-layout="prose"][data-mode="study"] .tov-verse {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Prose: lectio unaffected — always block for focus */
+.tov-root[data-layout="prose"][data-mode="lectio"] .tov-verse {
+  display: block;
+}

@@ -1,0 +1,1094 @@
+/* ============================================================
+   TOV Bible Reader — Landing Page (Dark Cinematic)
+   Uses design tokens from reader.css.
+   BEM naming: .landing-{section}__{element}--{modifier}
+   ============================================================ */
+
+/* ——— Root ——— */
+
+.tov-landing {
+  background: var(--tov-void);
+  color: var(--tov-light-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Film grain overlay — covers entire landing */
+.tov-landing::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* All content sits above the grain */
+.tov-landing > * {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.landing-hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8);
+  position: relative;
+  overflow: hidden;
+  background: var(--tov-void);
+}
+
+/* Greek text background layer */
+.landing-hero__greek {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.landing-hero__greek-text {
+  font-family: var(--font-body);
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.03);
+  text-align: center;
+  max-width: 110%;
+  white-space: nowrap;
+  user-select: none;
+  will-change: transform;
+}
+
+/* Hero grain (local, slightly stronger than global) */
+.landing-hero__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* Subtle radial glow behind content */
+.landing-hero::before {
+  content: '';
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(184, 146, 42, 0.04) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.landing-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  max-width: 800px;
+  position: relative;
+  z-index: 2;
+}
+
+.landing-hero__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--tov-gold);
+  margin: 0;
+}
+
+.landing-hero__headline {
+  font-family: var(--font-body);
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--tov-light-text);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.landing-hero__subtitle {
+  font-family: var(--font-ui);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--tov-light-secondary);
+  max-width: 540px;
+  margin: 0;
+}
+
+.landing-hero__ctas {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+.landing-hero__cta {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 16px 40px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.landing-hero__cta--primary {
+  background: var(--tov-gold);
+  color: #fff;
+  box-shadow: 0 0 40px var(--tov-gold-glow);
+}
+
+.landing-hero__cta--primary:hover {
+  background: #c9a030;
+  transform: translateY(-1px);
+  box-shadow: 0 0 60px var(--tov-gold-glow);
+}
+
+.landing-hero__cta--secondary {
+  background: transparent;
+  border: 1px solid var(--tov-light-faint);
+  color: var(--tov-light-secondary);
+}
+
+.landing-hero__cta--secondary:hover {
+  border-color: var(--tov-light-secondary);
+  color: var(--tov-light-text);
+  transform: translateY(-1px);
+}
+
+/* Scroll indicator */
+.landing-hero__scroll-indicator {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.landing-hero__scroll-line {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(
+    to bottom,
+    var(--tov-light-faint),
+    transparent
+  );
+  transform: scaleY(0);
+  transform-origin: top;
+  opacity: 0;
+}
+
+
+/* ============================================================
+   TRANSITION ZONE — dark to paper
+   The .tov-landing element itself transitions via GSAP.
+   These classes support the scroll-driven color shift.
+   ============================================================ */
+
+.tov-landing__transition-anchor {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+
+/* ============================================================
+   PROBLEM
+   ============================================================ */
+
+.landing-problem {
+  padding: var(--space-30) var(--space-8);
+  background: transparent;
+}
+
+.landing-problem__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.landing-problem__headline {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+  color: var(--tov-light-text);
+  margin: 0 0 var(--space-4);
+}
+
+.landing-problem__subhead {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--tov-light-secondary);
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto var(--space-16);
+}
+
+.landing-problem__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.landing-problem__card {
+  padding: var(--space-8) var(--space-6);
+  background: var(--tov-glass-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--tov-glass-border);
+  backdrop-filter: blur(var(--tov-glass-blur));
+  -webkit-backdrop-filter: blur(var(--tov-glass-blur));
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.landing-problem__card:hover {
+  border-color: var(--tov-light-faint);
+}
+
+.landing-problem__card-number {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--tov-gold);
+  display: block;
+  margin-bottom: var(--space-6);
+  letter-spacing: 0.04em;
+}
+
+.landing-problem__card-title {
+  font-family: var(--font-body);
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--tov-light-text);
+  margin: 0 0 var(--space-3);
+}
+
+.landing-problem__card-desc {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--tov-light-secondary);
+  margin: 0;
+}
+
+
+/* ============================================================
+   SOLUTION
+   ============================================================ */
+
+.landing-solution {
+  padding: var(--space-30) var(--space-8);
+  background: transparent;
+}
+
+.landing-solution__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.landing-solution__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--tov-gold);
+  text-align: center;
+  margin: 0 0 var(--space-4);
+}
+
+.landing-solution__headline {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+  color: var(--tov-light-text);
+  margin: 0 0 var(--space-16);
+}
+
+.landing-solution__columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.landing-solution__column {
+  padding: var(--space-8) var(--space-6);
+  background: var(--tov-glass-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--tov-glass-border);
+  backdrop-filter: blur(var(--tov-glass-blur));
+  -webkit-backdrop-filter: blur(var(--tov-glass-blur));
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.landing-solution__column:hover {
+  border-color: var(--tov-light-faint);
+}
+
+.landing-solution__label {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tov-gold);
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.landing-solution__title {
+  font-family: var(--font-body);
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--tov-light-text);
+  margin: 0 0 var(--space-3);
+}
+
+.landing-solution__desc {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--tov-light-secondary);
+  margin: 0;
+}
+
+
+/* ============================================================
+   READER (THREE MODES)
+   ============================================================ */
+
+.landing-reader {
+  padding: var(--space-30) var(--space-8);
+  background: transparent;
+}
+
+.landing-reader__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.landing-reader__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--tov-gold);
+  text-align: center;
+  margin: 0 0 var(--space-4);
+}
+
+.landing-reader__headline {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+  color: var(--tov-light-text);
+  margin: 0 0 var(--space-16);
+}
+
+.landing-reader__modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.landing-reader__mode {
+  background: var(--tov-glass-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--tov-glass-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(var(--tov-glass-blur));
+  -webkit-backdrop-filter: blur(var(--tov-glass-blur));
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.landing-reader__mode:hover {
+  border-color: var(--tov-light-faint);
+}
+
+.landing-reader__mode-preview {
+  padding: var(--space-12) var(--space-6);
+  background: var(--tov-mist);
+  border-bottom: 1px solid var(--tov-glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.landing-reader__mode-visual {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--tov-light-secondary);
+  opacity: 0.7;
+}
+
+.landing-reader__mode-name {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tov-gold);
+  display: block;
+  padding: var(--space-6) var(--space-6) 0;
+}
+
+.landing-reader__mode-tagline {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--tov-light-text);
+  display: block;
+  padding: var(--space-2) var(--space-6) 0;
+}
+
+.landing-reader__mode-desc {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--tov-light-secondary);
+  margin: 0;
+  padding: var(--space-3) var(--space-6) var(--space-6);
+}
+
+
+/* ============================================================
+   TRANSPARENCY
+   ============================================================ */
+
+.landing-transparency {
+  padding: var(--space-30) var(--space-8);
+  background: transparent;
+}
+
+.landing-transparency__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.landing-transparency__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--tov-gold);
+  text-align: center;
+  margin: 0 0 var(--space-4);
+}
+
+.landing-transparency__headline {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+  color: var(--tov-light-text);
+  margin: 0 0 var(--space-16);
+}
+
+.landing-transparency__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+  max-width: 720px;
+  margin: 0 auto var(--space-16);
+  text-align: center;
+}
+
+.landing-transparency__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.landing-transparency__stat-value {
+  font-family: var(--font-body);
+  font-size: 2.75rem;
+  font-style: italic;
+  color: var(--tov-light-text);
+  line-height: 1;
+}
+
+.landing-transparency__stat-label {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--tov-light-secondary);
+  line-height: 1.4;
+}
+
+/* Example card */
+.landing-transparency__example {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--tov-glass-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--tov-glass-border);
+  overflow: hidden;
+  backdrop-filter: blur(var(--tov-glass-blur));
+  -webkit-backdrop-filter: blur(var(--tov-glass-blur));
+}
+
+.landing-transparency__example-header {
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--tov-glass-border);
+}
+
+.landing-transparency__example-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--tov-light-faint);
+}
+
+.landing-transparency__example-body {
+  padding: var(--space-6);
+}
+
+.landing-transparency__example-verse {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.78;
+  color: var(--tov-light-text);
+  margin: 0 0 var(--space-6);
+}
+
+.landing-transparency__example-word {
+  background: var(--tov-gold-glow);
+  color: inherit;
+  border-radius: var(--radius-sm);
+  padding: 2px 5px;
+  border-bottom: 1.5px dotted var(--tov-gold);
+}
+
+.landing-transparency__example-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 1px solid var(--tov-glass-border);
+  padding-top: var(--space-4);
+}
+
+.landing-transparency__example-detail {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.landing-transparency__detail-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--tov-light-faint);
+  min-width: 90px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.landing-transparency__detail-value {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--tov-light-secondary);
+}
+
+.landing-transparency__detail-value--score {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--tov-gold);
+}
+
+
+/* ============================================================
+   ECOSYSTEM
+   ============================================================ */
+
+.landing-ecosystem {
+  padding: var(--space-30) var(--space-8);
+  background: transparent;
+}
+
+.landing-ecosystem__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.landing-ecosystem__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--tov-gold);
+  text-align: center;
+  margin: 0 0 var(--space-4);
+}
+
+.landing-ecosystem__headline {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+  color: var(--tov-light-text);
+  margin: 0 0 var(--space-4);
+}
+
+.landing-ecosystem__headline em {
+  font-style: normal;
+  color: var(--tov-gold);
+}
+
+.landing-ecosystem__subhead {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--tov-light-secondary);
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto var(--space-16);
+}
+
+.landing-ecosystem__pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.landing-ecosystem__pillar {
+  padding: var(--space-8) var(--space-6);
+  background: var(--tov-glass-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--tov-glass-border);
+  backdrop-filter: blur(var(--tov-glass-blur));
+  -webkit-backdrop-filter: blur(var(--tov-glass-blur));
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.landing-ecosystem__pillar:hover {
+  border-color: var(--tov-light-faint);
+}
+
+.landing-ecosystem__pillar-label {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tov-gold);
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.landing-ecosystem__pillar-title {
+  font-family: var(--font-body);
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--tov-light-text);
+  margin: 0 0 var(--space-3);
+}
+
+.landing-ecosystem__pillar-desc {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--tov-light-secondary);
+  margin: 0;
+}
+
+
+/* ============================================================
+   PREVIEW — "Opening the book" moment
+   Transitions to warm paper tones as a contrast to the dark
+   ============================================================ */
+
+.landing-preview {
+  padding: var(--space-30) var(--space-8);
+  background: var(--tov-paper);
+  position: relative;
+}
+
+/* Soft gradient fade from dark into paper */
+.landing-preview::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--tov-paper)
+  );
+  pointer-events: none;
+}
+
+.landing-preview__inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.landing-preview__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--tov-accent);
+  margin: 0 0 var(--space-4);
+}
+
+.landing-preview__headline {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--tov-ink);
+  margin: 0 0 var(--space-4);
+}
+
+.landing-preview__note {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--tov-ink-secondary);
+  max-width: 480px;
+  margin: 0 auto var(--space-8);
+}
+
+.landing-preview__frame {
+  background: var(--tov-surface);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 1px 3px rgba(42, 36, 32, 0.05),
+    0 8px 40px rgba(42, 36, 32, 0.08),
+    0 20px 60px rgba(42, 36, 32, 0.04);
+  padding: var(--space-8) var(--space-6);
+  border: 1px solid var(--tov-border);
+  text-align: left;
+}
+
+.landing-preview__verse {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.78;
+  color: var(--tov-ink);
+  padding-left: 32px;
+  position: relative;
+  margin-bottom: 0;
+}
+
+.landing-preview__verse-num {
+  position: absolute;
+  left: 0;
+  font-family: var(--font-ui);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  color: var(--tov-accent);
+  opacity: 0.4;
+}
+
+.landing-preview__verse mark {
+  background: var(--tov-gold-light);
+  color: inherit;
+  border-radius: var(--radius-sm);
+  padding: 1px 2px;
+  border-bottom: 1.5px dotted var(--tov-gold);
+}
+
+.landing-preview__cta-wrap {
+  margin-top: var(--space-8);
+}
+
+.landing-preview__cta {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 16px 40px;
+  border-radius: var(--radius-full);
+  background: var(--tov-gold);
+  color: #fff;
+  text-decoration: none;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+  box-shadow: 0 4px 20px rgba(184, 146, 42, 0.2);
+}
+
+.landing-preview__cta:hover {
+  background: #c9a030;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 30px rgba(184, 146, 42, 0.3);
+}
+
+
+/* ============================================================
+   FOOTER — Dark, grand
+   ============================================================ */
+
+.landing-footer {
+  padding: var(--space-30) var(--space-8) var(--space-16);
+  text-align: center;
+  background: var(--tov-void);
+  position: relative;
+}
+
+/* Soft gradient from paper back to dark */
+.landing-footer::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--tov-void)
+  );
+  pointer-events: none;
+}
+
+.landing-footer__inner {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.landing-footer__statement {
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--tov-light-text);
+  margin: 0;
+}
+
+.landing-footer__links {
+  display: flex;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.landing-footer__link {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--tov-light-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.landing-footer__link:hover {
+  color: var(--tov-light-text);
+}
+
+.landing-footer__version {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--tov-light-faint);
+  margin: 0;
+}
+
+.landing-footer__divider {
+  width: 40px;
+  height: 1px;
+  background: var(--tov-light-faint);
+  border: none;
+  margin: 0;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 768px) {
+  /* Hero adjustments */
+  .landing-hero__content {
+    gap: var(--space-4);
+  }
+
+  .landing-hero__ctas {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .landing-hero__cta {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+
+  .landing-hero__greek-text {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  /* Problem cards */
+  .landing-problem__cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Solution columns */
+  .landing-solution__columns {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  /* Reader modes */
+  .landing-reader__modes {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stats */
+  .landing-transparency__stats {
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: var(--space-12);
+  }
+
+  /* Example detail layout */
+  .landing-transparency__example-detail {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .landing-transparency__detail-label {
+    min-width: unset;
+  }
+
+  /* Ecosystem pillars */
+  .landing-ecosystem__pillars {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section padding reduction */
+  .landing-problem,
+  .landing-solution,
+  .landing-reader,
+  .landing-transparency,
+  .landing-ecosystem,
+  .landing-preview {
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-20);
+  }
+
+  /* Footer */
+  .landing-footer {
+    padding-top: var(--space-20);
+  }
+
+  /* Preview gradient */
+  .landing-preview::before,
+  .landing-footer::before {
+    height: 80px;
+    top: -80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-hero {
+    padding: var(--space-6);
+  }
+
+  .landing-problem,
+  .landing-solution,
+  .landing-reader,
+  .landing-transparency,
+  .landing-ecosystem,
+  .landing-preview {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+
+  .landing-transparency__stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .landing-transparency__stat-value {
+    font-size: 2rem;
+  }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero__greek-text {
+    animation: none !important;
+  }
+
+  .landing-hero__scroll-line {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}

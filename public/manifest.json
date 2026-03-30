@@ -1,0 +1,16 @@
+{
+  "name": "TOV — The Open Version Bible Reader",
+  "short_name": "TOV",
+  "description": "A living, AI-powered, open-source Bible translation.",
+  "start_url": "/read/john/1",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#B8922A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

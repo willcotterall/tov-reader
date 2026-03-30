@@ -1,0 +1,362 @@
+/* ============================================================
+   TOV Bible Reader — Design Tokens
+
+   Dark premium aesthetic. Gold on void.
+   "Digital first, not conventional translation aesthetics."
+
+   One product, three depths: Read → Study → Lectio.
+   Font variables set by next/font in layout.tsx.
+   Component styles live in tov.css.
+   ============================================================ */
+
+:root {
+  /* Typography (values set by next/font CSS variables) */
+  --font-body: var(--font-body, 'Instrument Serif', Georgia, 'Times New Roman', serif);
+  --font-ui: var(--font-ui, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --font-mono: var(--font-mono, 'JetBrains Mono', 'Fira Code', monospace);
+
+  /* ── VESPER (default) — Cool dark premium. Autonomous-inspired.
+     Near-black with subtle blue, crisp whites, restrained gold. ── */
+  --tov-paper: #09090B;
+  --tov-ink: rgba(224, 224, 228, 0.9);
+  --tov-ink-secondary: rgba(224, 224, 228, 0.55);
+  --tov-ink-faint: rgba(224, 224, 228, 0.28);
+  --tov-ink-ghost: rgba(224, 224, 228, 0.05);
+  --tov-accent: #c9a96e;
+  --tov-accent-light: rgba(201, 169, 110, 0.15);
+  --tov-gold: #c9a96e;
+  --tov-gold-light: rgba(201, 169, 110, 0.1);
+  --tov-surface: #131316;
+  --tov-surface-study: #101013;
+  --tov-border: rgba(224, 224, 228, 0.07);
+  --tov-border-strong: rgba(224, 224, 228, 0.14);
+  --tov-accent-subtle: rgba(201, 169, 110, 0.07);
+  --tov-gold-subtle: rgba(201, 169, 110, 0.05);
+  --tov-secondary-accent: rgba(201, 169, 110, 0.6);
+
+  /* Per-theme design tuning */
+  --tov-body-line-height: 1.9;
+  --tov-body-letter-spacing: 0em;
+  --tov-verse-number-opacity: 0.35;
+  --tov-hero-kicker-tracking: 0.08em;
+  --tov-verse-spacing: 20px;
+  --tov-section-break-opacity: 0.4;
+
+  /* Responsive body size */
+  --tov-body-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem);
+
+  /* Confidence spectrum — brighter for dark backgrounds */
+  --confidence-high: #4ade80;
+  --confidence-high-bg: rgba(74, 222, 128, 0.1);
+  --confidence-mid: #fbbf24;
+  --confidence-mid-bg: rgba(251, 191, 36, 0.1);
+  --confidence-low: #f87171;
+  --confidence-low-bg: rgba(248, 113, 113, 0.1);
+
+  /* Shadows — deep, atmospheric */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 4px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-panel: -4px 0 40px rgba(0, 0, 0, 0.5);
+
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-30: 120px;
+
+  /* Dark palette — landing & lectio (now same as base) */
+  --tov-void: #050505;
+  --tov-smoke: #111;
+  --tov-smoke-light: #1a1a1a;
+  --tov-mist: rgba(255, 255, 255, 0.06);
+  --tov-mist-strong: rgba(255, 255, 255, 0.12);
+  --tov-light-text: rgba(255, 255, 255, 0.87);
+  --tov-light-secondary: rgba(255, 255, 255, 0.55);
+  --tov-light-faint: rgba(255, 255, 255, 0.25);
+  --tov-gold-glow: rgba(201, 169, 110, 0.3);
+
+  /* Glass-morphism */
+  --tov-glass-bg: rgba(255, 255, 255, 0.06);
+  --tov-glass-border: rgba(255, 255, 255, 0.1);
+  --tov-glass-blur: 12px;
+
+  /* Radius */
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 0.15s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.6s;
+}
+
+/* ============================================================
+   CANDLELIGHT — Warm amber atmosphere. Elasti / Dessn vibes.
+   Sunset glow, burnt sienna, warm rose undertones.
+   Generous spacing, softer transitions, warmer everything.
+   ============================================================ */
+
+.tov-root[data-theme="candlelight"] {
+  --tov-paper: #1A1310;
+  --tov-ink: rgba(240, 225, 205, 0.92);
+  --tov-ink-secondary: rgba(240, 225, 205, 0.55);
+  --tov-ink-faint: rgba(240, 225, 205, 0.28);
+  --tov-ink-ghost: rgba(240, 225, 205, 0.06);
+  --tov-accent: #D4824A;
+  --tov-accent-light: rgba(212, 130, 74, 0.18);
+  --tov-gold: #D4824A;
+  --tov-gold-light: rgba(212, 130, 74, 0.12);
+  --tov-gold-subtle: rgba(212, 130, 74, 0.06);
+  --tov-gold-glow: rgba(212, 130, 74, 0.35);
+  --tov-surface: #221A15;
+  --tov-surface-study: #1E1612;
+  --tov-border: rgba(240, 225, 205, 0.07);
+  --tov-border-strong: rgba(240, 225, 205, 0.14);
+  --tov-accent-subtle: rgba(212, 130, 74, 0.08);
+  --tov-secondary-accent: #C46B50;
+
+  --tov-void: #110D0A;
+  --tov-smoke: #1A1310;
+  --tov-smoke-light: #221A15;
+  --tov-mist: rgba(240, 225, 205, 0.05);
+  --tov-mist-strong: rgba(240, 225, 205, 0.10);
+  --tov-light-text: rgba(240, 225, 205, 0.90);
+  --tov-light-secondary: rgba(240, 225, 205, 0.55);
+  --tov-light-faint: rgba(240, 225, 205, 0.22);
+
+  --tov-glass-bg: rgba(240, 225, 205, 0.04);
+  --tov-glass-border: rgba(240, 225, 205, 0.07);
+
+  /* Design tuning: warmer, more generous */
+  --tov-body-line-height: 2.0;
+  --tov-body-letter-spacing: 0.005em;
+  --tov-verse-number-opacity: 0.3;
+  --tov-hero-kicker-tracking: 0.10em;
+  --tov-verse-spacing: 24px;
+  --tov-section-break-opacity: 0.35;
+
+  --confidence-high: #66d9a0;
+  --confidence-high-bg: rgba(102, 217, 160, 0.1);
+  --confidence-mid: #f0b840;
+  --confidence-mid-bg: rgba(240, 184, 64, 0.1);
+  --confidence-low: #e87070;
+  --confidence-low-bg: rgba(232, 112, 112, 0.1);
+
+  --shadow-sm: 0 1px 4px rgba(10, 5, 0, 0.35), 0 1px 2px rgba(10, 5, 0, 0.2);
+  --shadow-md: 0 4px 20px rgba(10, 5, 0, 0.45), 0 1px 4px rgba(10, 5, 0, 0.2);
+  --shadow-lg: 0 8px 36px rgba(10, 5, 0, 0.55), 0 2px 8px rgba(10, 5, 0, 0.3);
+  --shadow-panel: -4px 0 40px rgba(10, 5, 0, 0.5);
+}
+
+/* ============================================================
+   PARCHMENT — Editorial newsprint. Ink & Paper & Cobalt.
+   Exact palette from the design card:
+   Ink #262828 · Paper #F9F6EF · Cobalt #193497 · Pink Eraser #EDA398
+   Tighter tracking, crisper, printed-page energy.
+   ============================================================ */
+
+.tov-root[data-theme="parchment"] {
+  --tov-paper: #F5F0E6;
+  --tov-ink: #262828;
+  --tov-ink-secondary: rgba(38, 40, 40, 0.60);
+  --tov-ink-faint: rgba(38, 40, 40, 0.32);
+  --tov-ink-ghost: rgba(38, 40, 40, 0.05);
+  --tov-accent: #1A3A9C;
+  --tov-accent-light: rgba(26, 58, 156, 0.14);
+  --tov-gold: #1A3A9C;
+  --tov-gold-light: rgba(26, 58, 156, 0.10);
+  --tov-gold-subtle: rgba(26, 58, 156, 0.05);
+  --tov-gold-glow: rgba(26, 58, 156, 0.22);
+  --tov-surface: #F0EBDF;
+  --tov-surface-study: #EAE5D9;
+  --tov-border: rgba(38, 40, 40, 0.10);
+  --tov-border-strong: rgba(38, 40, 40, 0.18);
+  --tov-accent-subtle: rgba(26, 58, 156, 0.07);
+  --tov-secondary-accent: #EDA398;
+
+  --tov-void: #E8E3D9;
+  --tov-smoke: #DFD9CF;
+  --tov-smoke-light: #E8E3D9;
+  --tov-mist: rgba(38, 40, 40, 0.04);
+  --tov-mist-strong: rgba(38, 40, 40, 0.09);
+  --tov-light-text: #262828;
+  --tov-light-secondary: rgba(38, 40, 40, 0.60);
+  --tov-light-faint: rgba(38, 40, 40, 0.24);
+
+  --tov-glass-bg: rgba(38, 40, 40, 0.04);
+  --tov-glass-border: rgba(38, 40, 40, 0.08);
+
+  /* Design tuning: editorial, tighter, crisper */
+  --tov-body-line-height: 1.8;
+  --tov-body-letter-spacing: -0.005em;
+  --tov-verse-number-opacity: 0.5;
+  --tov-hero-kicker-tracking: 0.06em;
+  --tov-verse-spacing: 16px;
+  --tov-section-break-opacity: 0.5;
+
+  --confidence-high: #16a34a;
+  --confidence-high-bg: rgba(22, 163, 74, 0.1);
+  --confidence-mid: #ca8a04;
+  --confidence-mid-bg: rgba(202, 138, 4, 0.1);
+  --confidence-low: #dc2626;
+  --confidence-low-bg: rgba(220, 38, 38, 0.1);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-panel: -4px 0 40px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================================
+   GATE — Full-screen entry page
+   ============================================================ */
+
+.tov-gate {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #09090B;
+  color: rgba(224, 224, 228, 0.9);
+  z-index: 99999;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tov-gate--exiting {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.tov-gate__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+
+.tov-gate__super {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(201, 169, 110, 0.6);
+  margin: 0 0 12px;
+}
+
+.tov-gate__title {
+  font-family: var(--font-body);
+  font-size: clamp(5rem, 15vw, 10rem);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: rgba(224, 224, 228, 0.95);
+  margin: 0;
+}
+
+.tov-gate__sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 2vw, 1.125rem);
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(224, 224, 228, 0.35);
+  margin: 16px 0 0;
+}
+
+.tov-gate__enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(40px, 6vh, 64px);
+  padding: 14px 32px;
+  background: none;
+  border: 1px solid rgba(201, 169, 110, 0.25);
+  border-radius: 999px;
+  color: #c9a96e;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.tov-gate__enter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(201, 169, 110, 0.08);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tov-gate__enter:hover::before {
+  opacity: 1;
+}
+
+.tov-gate__enter:hover {
+  border-color: rgba(201, 169, 110, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 24px rgba(201, 169, 110, 0.12);
+}
+
+.tov-gate__enter:active {
+  transform: scale(0.97);
+}
+
+.tov-gate__enter-text {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  position: relative;
+  z-index: 1;
+}
+
+.tov-gate__enter-arrow {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.tov-gate__enter:hover .tov-gate__enter-arrow {
+  transform: translateX(3px);
+}
+
+.tov-gate__footer {
+  position: absolute;
+  bottom: clamp(24px, 4vh, 48px);
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(224, 224, 228, 0.15);
+  margin: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

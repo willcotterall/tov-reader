@@ -1,0 +1,368 @@
+/* ============================================================
+   TOV Translation Methodology Page
+   Standalone editorial page — uses design tokens from reader.css
+   ============================================================ */
+
+.tov-translation {
+  --t-paper: #F6EFEE;
+  --t-ink: #2a2420;
+  --t-ink-secondary: rgba(42, 36, 32, 0.6);
+  --t-ink-faint: rgba(42, 36, 32, 0.35);
+  --t-gold: #B8922A;
+  --t-terracotta: #C75B3F;
+  --t-surface: #EDE5E3;
+  --t-border: rgba(42, 36, 32, 0.1);
+  --t-border-strong: rgba(42, 36, 32, 0.2);
+
+  background: var(--t-paper);
+  color: var(--t-ink);
+  font-family: var(--font-ui, 'DM Sans', system-ui, sans-serif);
+  line-height: 1.7;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Hero ── */
+
+.tov-translation__hero {
+  text-align: center;
+  padding: 120px 24px 80px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.tov-translation__kicker {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-terracotta);
+  margin-bottom: 20px;
+}
+
+.tov-translation__title {
+  font-family: var(--font-body, 'Instrument Serif', Georgia, serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--t-ink);
+  margin: 0 0 24px;
+  letter-spacing: -0.01em;
+}
+
+.tov-translation__subtitle {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--t-ink-secondary);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ── Philosophy section ── */
+
+.tov-translation__philosophy {
+  background: var(--t-surface);
+  padding: 80px 24px;
+}
+
+.tov-translation__philosophy-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.tov-translation__section-title {
+  font-family: var(--font-body, 'Instrument Serif', Georgia, serif);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  text-align: center;
+  margin: 0 0 48px;
+  color: var(--t-ink);
+}
+
+.tov-translation__philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 680px) {
+  .tov-translation__philosophy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tov-translation__principle {
+  padding: 28px;
+  background: var(--t-paper);
+  border: 1px solid var(--t-border);
+  border-radius: 8px;
+}
+
+.tov-translation__principle h3 {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: var(--t-ink);
+}
+
+.tov-translation__principle p {
+  font-size: 0.925rem;
+  line-height: 1.7;
+  color: var(--t-ink-secondary);
+  margin: 0;
+}
+
+/* ── 15 Passes ── */
+
+.tov-translation__passes {
+  padding: 80px 24px;
+}
+
+.tov-translation__passes-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.tov-translation__passes-intro {
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--t-ink-secondary);
+  max-width: 600px;
+  margin: -16px auto 56px;
+}
+
+.tov-translation__pass-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tov-translation__pass {
+  display: flex;
+  gap: 28px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--t-border);
+}
+
+.tov-translation__pass:first-child {
+  padding-top: 0;
+}
+
+.tov-translation__pass:last-child {
+  border-bottom: none;
+}
+
+.tov-translation__pass-number {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 52px;
+  padding-top: 4px;
+}
+
+.tov-translation__pass-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.tov-translation__pass-num {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--t-terracotta);
+  letter-spacing: 0.05em;
+}
+
+.tov-translation__pass-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.tov-translation__pass-name {
+  font-family: var(--font-body, 'Instrument Serif', Georgia, serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin: 0 0 4px;
+  color: var(--t-ink);
+}
+
+.tov-translation__pass-tagline {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--t-terracotta);
+  margin: 0 0 12px;
+}
+
+.tov-translation__pass-desc {
+  font-size: 0.925rem;
+  line-height: 1.7;
+  color: var(--t-ink-secondary);
+  margin: 0 0 8px;
+}
+
+.tov-translation__pass-details {
+  margin-top: 8px;
+}
+
+.tov-translation__pass-details summary {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--t-gold);
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 0;
+}
+
+.tov-translation__pass-details summary:hover {
+  color: var(--t-terracotta);
+}
+
+.tov-translation__pass-details p {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--t-ink-faint);
+  margin: 8px 0 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--t-border);
+}
+
+/* ── Comparison Table ── */
+
+.tov-translation__compare {
+  background: var(--t-surface);
+  padding: 80px 24px;
+}
+
+.tov-translation__compare-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.tov-translation__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tov-translation__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.tov-translation__table th {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--t-border-strong);
+  color: var(--t-ink);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tov-translation__table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--t-border);
+  color: var(--t-ink-secondary);
+  line-height: 1.5;
+}
+
+.tov-translation__table tr td:first-child {
+  font-weight: 500;
+  color: var(--t-ink);
+}
+
+.tov-translation__table tr td:last-child {
+  color: var(--t-terracotta);
+  font-weight: 500;
+}
+
+/* ── CTA ── */
+
+.tov-translation__cta {
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.tov-translation__cta h2 {
+  font-family: var(--font-body, 'Instrument Serif', Georgia, serif);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  margin: 0 0 16px;
+  color: var(--t-ink);
+}
+
+.tov-translation__cta p {
+  font-size: 1rem;
+  color: var(--t-ink-secondary);
+  max-width: 480px;
+  margin: 0 auto 28px;
+}
+
+.tov-translation__cta-btn {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--t-terracotta);
+  padding: 12px 32px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.tov-translation__cta-btn:hover {
+  opacity: 0.85;
+}
+
+/* ── Footer ── */
+
+.tov-translation__footer {
+  text-align: center;
+  padding: 32px 24px;
+  border-top: 1px solid var(--t-border);
+}
+
+.tov-translation__footer p {
+  font-size: 0.8rem;
+  color: var(--t-ink-faint);
+  margin: 0;
+}
+
+/* ── Mobile refinements ── */
+
+@media (max-width: 600px) {
+  .tov-translation__hero {
+    padding: 80px 20px 56px;
+  }
+
+  .tov-translation__philosophy,
+  .tov-translation__passes,
+  .tov-translation__compare,
+  .tov-translation__cta {
+    padding: 56px 20px;
+  }
+
+  .tov-translation__pass {
+    gap: 16px;
+  }
+
+  .tov-translation__pass-number {
+    width: 36px;
+  }
+
+  .tov-translation__pass-icon {
+    font-size: 1.2rem;
+  }
+}
